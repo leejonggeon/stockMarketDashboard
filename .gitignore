@@ -1,0 +1,10 @@
+## Python
+__pycache__/
+*.pyc
+.venv/
+
+## Secrets
+.env
+
+## Ephemeral run cache (not committed; Actions runners are per-run anyway)
+.cache/

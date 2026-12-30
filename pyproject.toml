@@ -1,0 +1,8 @@
+[project]
+name = "stock-market-dashboard"
+version = "0.1.0"
+description = "Daily investor-flow + news attention dashboard for KRX stocks"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

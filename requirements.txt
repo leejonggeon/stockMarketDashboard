@@ -1,0 +1,5 @@
+finance-datareader
+pandas<3
+numpy
+requests
+python-dotenv

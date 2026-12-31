@@ -21,6 +21,7 @@ async function loadData() {
     `거래량 기준: ${volumeDate ? volumeDate + ' 마감' : '자료 없음'} · 갱신일 ${dashboardData.generated_at}`;
   render();
   renderHighlights();
+  renderSignalStats();
 }
 
 function jointRows(groups, side) {
@@ -80,6 +81,10 @@ function streakText(item, direction) {
   return `동시 ${direction} ${item.joint_days}일${item.joint_days_capped ? ' 이상' : '째'}`;
 }
 
+function turnoverShare(amount, turnover) {
+  return Number.isFinite(amount) && turnover > 0 ? `${(Math.abs(amount) / turnover * 100).toFixed(1)}%` : '';
+}
+
 function breakoutNotes(code) {
   const breakout = dashboardData.breakouts?.[code];
   if (!breakout || breakout.date !== volumeDate) return [];
@@ -125,7 +130,8 @@ function highlightCard(card) {
   // 순매도 카드의 signals.flow는 항상 참이라 실제 목록으로 확인한다.
   const inBothTop30 = ['foreign', 'institution'].every(investor =>
     dashboardData.markets[currentMarket][`${investor}_net_${card.side}`].some(row => row.code === card.code));
-  const flowNote = [inBothTop30 ? '동시 상위 30' : '', streakText(card, sell ? '순매도' : '순매수')].filter(Boolean).join(' · ');
+  const share = turnoverShare(card.foreign_eok + card.institution_eok, card.turnover_eok);
+  const flowNote = [share && `거래대금의 ${share}`, inBothTop30 ? '동시 상위 30' : '', streakText(card, sell ? '순매도' : '순매수')].filter(Boolean).join(' · ');
   add('수급', [
     '외국인 ', signed(card.foreign_eok, 1), ' · 기관 ', signed(card.institution_eok, 1),
     ...(Number.isFinite(card.pension_eok)
@@ -275,7 +281,7 @@ function renderTable(rows, joint) {
     tr.innerHTML = `
       <td>${i + 1}</td>
       <td>${!joint && r.is_new ? '<span class="new-tag">신규</span>' : ''}${streak ? `<small class="streak">${streak}</small>` : ''}${r.flow_confirmed ? '' : '<small>수급 장중 추정</small>'}</td>
-      ${(joint ? [r.foreign_eok, r.institution_eok] : [r.net_amount_eok]).map(v => `<td class="${amountClass}">${v.toLocaleString('ko-KR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>`).join('')}
+      ${(joint ? [r.foreign_eok, r.institution_eok] : [r.net_amount_eok]).map(v => `<td class="${amountClass}">${v.toLocaleString('ko-KR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}${turnoverShare(v, r.turnover_eok) && `<small>${turnoverShare(v, r.turnover_eok)}</small>`}</td>`).join('')}
       <td>${volumeRatio(volume?.daily)}${last && last !== volumeDate ? `<small>${last} 마감</small>` : ''}</td>
       <td>${volumeRatio(volume?.weekly)}</td>
       <td>${newsCell(r.news_count, r.news_trend, max, r.news_capped)}</td>
@@ -288,6 +294,31 @@ function renderTable(rows, joint) {
     }
     tbody.appendChild(tr);
   });
+}
+
+const SIGNAL_NAMES = {
+  card_buy: '체크할 종목 (순매수)', joint_buy: '동시 순매수', pivot_up: '전고점 돌파', day60_up: '60일 신고가',
+  week52_up: '52주 신고가', surge: '거래량 급등', card_sell: '체크할 종목 (순매도)', joint_sell: '동시 순매도',
+  pivot_down: '전저점 붕괴', day60_down: '60일 신저가', week52_down: '52주 신저가',
+};
+
+function statCells(stat) {
+  if (!stat) return [el('td', 'pending', '집계 전'), el('td', 'pending', '-'), el('td', 'pending', '-')];
+  const count = el('td', '', `${stat.count}건`);
+  if (stat.count < 30) count.append(el('small', '', '표본 적음'));
+  if (stat.excluded) count.append(el('small', '', `제외 ${stat.excluded}건`));
+  return [count, el('td', '', signed(stat.return, 2), '%'),
+    el('td', '', signed(stat.excess, 2), '%p', el('small', '', `지수보다 높음 ${stat.beat_pct}%`))];
+}
+
+function renderSignalStats() {
+  const stats = dashboardData.signal_stats;
+  document.getElementById('signal-stats').hidden = !stats;
+  if (!stats) return;
+  document.getElementById('signal-stats-note').textContent =
+    `${stats.since}부터 ${stats.days}거래일 기록. 신호 다음 거래일 시가에 사서 5·20거래일째 종가에 판 것으로 계산하며, 그 기간이 지나야 결과가 나옵니다.`;
+  document.querySelector('#signal-stats tbody').replaceChildren(...stats.rows.map(row =>
+    el('tr', '', el('td', '', SIGNAL_NAMES[row.kind]), el('td', '', `${row.recorded}건`), ...statCells(row.d5), ...statCells(row.d20))));
 }
 
 function bindSegmented(id, key, apply) {

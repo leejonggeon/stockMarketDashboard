@@ -57,7 +57,8 @@
             "truncated": false
           },
           "news_count": 63,
-          "news_capped": false
+          "news_capped": false,
+          "turnover_eok": 212.81
         },
         {
           "code": "011200",
@@ -94,7 +95,8 @@
             "truncated": false
           },
           "news_count": 154,
-          "news_capped": false
+          "news_capped": false,
+          "turnover_eok": 420.85
         },
         {
           "code": "207940",
@@ -135,7 +137,8 @@
             "truncated": false
           },
           "news_count": 968,
-          "news_capped": false
+          "news_capped": false,
+          "turnover_eok": 1893.2
         },
         {
           "code": "352820",
@@ -172,7 +175,8 @@
             "truncated": false
           },
           "news_count": 502,
-          "news_capped": false
+          "news_capped": false,
+          "turnover_eok": 597.82
         },
         {
           "code": "051910",
@@ -217,7 +221,8 @@
             "truncated": false
           },
           "news_count": 263,
-          "news_capped": false
+          "news_capped": false,
+          "turnover_eok": 837.14
         }
       ],
       "sell_pool": 16,
@@ -263,7 +268,8 @@
             "truncated": false
           },
           "news_count": 19,
-          "news_capped": false
+          "news_capped": false,
+          "turnover_eok": 422.25
         },
         {
           "code": "0007C0",
@@ -304,7 +310,8 @@
             "truncated": false
           },
           "news_count": 210,
-          "news_capped": false
+          "news_capped": false,
+          "turnover_eok": 175.47
         },
         {
           "code": "247540",
@@ -345,7 +352,8 @@
             "truncated": false
           },
           "news_count": 540,
-          "news_capped": false
+          "news_capped": false,
+          "turnover_eok": 1062.33
         },
         {
           "code": "086520",
@@ -382,7 +390,8 @@
             "truncated": false
           },
           "news_count": 671,
-          "news_capped": false
+          "news_capped": false,
+          "turnover_eok": 1110.0
         }
       ],
       "sell_pool": 7,
@@ -424,7 +433,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 2229.99
         },
         {
           "code": "003670",
@@ -457,7 +467,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 726.93
         },
         {
           "code": "028260",
@@ -490,7 +501,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 969.75
         },
         {
           "code": "079550",
@@ -523,7 +535,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 541.52
         },
         {
           "code": "207940",
@@ -556,7 +569,8 @@
             7,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1893.2
         },
         {
           "code": "003490",
@@ -589,7 +603,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 661.84
         },
         {
           "code": "007660",
@@ -622,7 +637,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 306.49
         },
         {
           "code": "034730",
@@ -655,7 +671,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 573.26
         },
         {
           "code": "352820",
@@ -688,7 +705,8 @@
             16,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 597.82
         },
         {
           "code": "128940",
@@ -721,7 +739,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 231.99
         },
         {
           "code": "267260",
@@ -754,7 +773,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 500.25
         },
         {
           "code": "010140",
@@ -787,7 +807,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 253.63
         },
         {
           "code": "272210",
@@ -820,7 +841,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 804.13
         },
         {
           "code": "035720",
@@ -853,7 +875,8 @@
             13,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 480.06
         },
         {
           "code": "000810",
@@ -886,7 +909,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 331.96
         },
         {
           "code": "000100",
@@ -919,7 +943,8 @@
             15,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 165.34
         },
         {
           "code": "096770",
@@ -952,7 +977,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 317.51
         },
         {
           "code": "443060",
@@ -985,7 +1011,8 @@
             3,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 135.25
         },
         {
           "code": "011200",
@@ -1018,7 +1045,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 420.85
         },
         {
           "code": "002380",
@@ -1051,7 +1079,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 171.89
         },
         {
           "code": "042660",
@@ -1084,7 +1113,8 @@
             8,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 248.17
         },
         {
           "code": "066970",
@@ -1117,7 +1147,8 @@
             14,
             1
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 228.03
         },
         {
           "code": "005490",
@@ -1150,7 +1181,8 @@
             4,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 718.98
         },
         {
           "code": "028670",
@@ -1183,7 +1215,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 212.81
         },
         {
           "code": "078930",
@@ -1216,7 +1249,8 @@
             8,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 194.78
         },
         {
           "code": "010130",
@@ -1249,7 +1283,8 @@
             6,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 177.88
         },
         {
           "code": "000150",
@@ -1282,7 +1317,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 696.03
         },
         {
           "code": "051910",
@@ -1315,7 +1351,8 @@
             9,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 837.14
         },
         {
           "code": "003550",
@@ -1348,7 +1385,8 @@
             7,
             1
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 198.54
         }
       ],
       "foreign_net_sell": [
@@ -1383,7 +1421,8 @@
             4,
             1
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 19451.85
         },
         {
           "code": "009150",
@@ -1416,7 +1455,8 @@
             8,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 4698.82
         },
         {
           "code": "005935",
@@ -1449,7 +1489,8 @@
             4,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 4922.53
         },
         {
           "code": "005380",
@@ -1482,7 +1523,8 @@
             3,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1585.2
         },
         {
           "code": "0126Z0",
@@ -1515,7 +1557,8 @@
             3,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1105.8
         },
         {
           "code": "278470",
@@ -1548,7 +1591,8 @@
             4,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 625.7
         },
         {
           "code": "010060",
@@ -1581,7 +1625,8 @@
             4,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 544.66
         },
         {
           "code": "006800",
@@ -1614,7 +1659,8 @@
             4,
             1
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 304.0
         },
         {
           "code": "373220",
@@ -1647,7 +1693,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1090.15
         },
         {
           "code": "071050",
@@ -1680,7 +1727,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 209.65
         },
         {
           "code": "066570",
@@ -1713,7 +1761,8 @@
             12,
             1
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 868.89
         },
         {
           "code": "039490",
@@ -1746,7 +1795,8 @@
             3,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 458.92
         },
         {
           "code": "298040",
@@ -1779,7 +1829,8 @@
             4,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 547.49
         },
         {
           "code": "055550",
@@ -1812,7 +1863,8 @@
             10,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 484.42
         },
         {
           "code": "010120",
@@ -1845,7 +1897,8 @@
             4,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 536.37
         },
         {
           "code": "034020",
@@ -1878,7 +1931,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 818.12
         },
         {
           "code": "047810",
@@ -1911,7 +1965,8 @@
             10,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 219.65
         },
         {
           "code": "012450",
@@ -1944,7 +1999,8 @@
             17,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 683.38
         },
         {
           "code": "047040",
@@ -1977,7 +2033,8 @@
             5,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 208.93
         },
         {
           "code": "011070",
@@ -2010,7 +2067,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 323.0
         },
         {
           "code": "353200",
@@ -2043,7 +2101,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 602.36
         },
         {
           "code": "000270",
@@ -2076,7 +2135,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 466.74
         },
         {
           "code": "028050",
@@ -2109,7 +2169,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1412.43
         }
       ],
       "institution_net_buy": [
@@ -2144,7 +2205,8 @@
             7,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1893.2
         },
         {
           "code": "068270",
@@ -2177,7 +2239,8 @@
             14,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1697.92
         },
         {
           "code": "0126Z0",
@@ -2210,7 +2273,8 @@
             3,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1105.8
         },
         {
           "code": "373220",
@@ -2243,7 +2307,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1090.15
         },
         {
           "code": "005380",
@@ -2276,7 +2341,8 @@
             3,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1585.2
         },
         {
           "code": "005490",
@@ -2309,7 +2375,8 @@
             4,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 718.98
         },
         {
           "code": "011200",
@@ -2342,7 +2409,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 420.85
         },
         {
           "code": "051910",
@@ -2375,7 +2443,8 @@
             9,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 837.14
         },
         {
           "code": "047050",
@@ -2408,7 +2477,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 510.58
         },
         {
           "code": "009830",
@@ -2441,7 +2511,8 @@
             4,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1177.47
         },
         {
           "code": "352820",
@@ -2474,7 +2545,8 @@
             16,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 597.82
         },
         {
           "code": "006800",
@@ -2507,7 +2579,8 @@
             4,
             1
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 304.0
         },
         {
           "code": "010060",
@@ -2540,7 +2613,8 @@
             4,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 544.66
         },
         {
           "code": "090460",
@@ -2573,7 +2647,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 390.95
         },
         {
           "code": "004170",
@@ -2606,7 +2681,8 @@
             15,
             2
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 137.09
         },
         {
           "code": "322000",
@@ -2639,7 +2715,8 @@
             4,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 916.91
         },
         {
           "code": "181710",
@@ -2672,7 +2749,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 280.5
         },
         {
           "code": "011780",
@@ -2705,7 +2783,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 177.27
         },
         {
           "code": "071050",
@@ -2738,7 +2817,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 209.65
         },
         {
           "code": "450080",
@@ -2771,7 +2851,8 @@
             8,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1136.4
         },
         {
           "code": "004020",
@@ -2804,7 +2885,8 @@
             3,
             1
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 146.8
         },
         {
           "code": "028670",
@@ -2837,7 +2919,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 212.81
         },
         {
           "code": "138040",
@@ -2870,7 +2953,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 293.08
         },
         {
           "code": "086280",
@@ -2903,7 +2987,8 @@
             4,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 257.6
         },
         {
           "code": "009420",
@@ -2936,7 +3021,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 186.05
         },
         {
           "code": "055550",
@@ -2969,7 +3055,8 @@
             10,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 484.42
         },
         {
           "code": "475150",
@@ -3002,7 +3089,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 328.84
         },
         {
           "code": "000270",
@@ -3035,7 +3123,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 466.74
         },
         {
           "code": "001440",
@@ -3068,7 +3157,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 262.48
         },
         {
           "code": "086790",
@@ -3101,7 +3191,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 404.15
         }
       ],
       "institution_net_sell": [
@@ -3136,7 +3227,8 @@
             3,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 17330.24
         },
         {
           "code": "005930",
@@ -3169,7 +3261,8 @@
             4,
             1
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 19451.85
         },
         {
           "code": "009150",
@@ -3202,7 +3295,8 @@
             8,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 4698.82
         },
         {
           "code": "005935",
@@ -3235,7 +3329,8 @@
             4,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 4922.53
         },
         {
           "code": "402340",
@@ -3268,7 +3363,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1951.77
         },
         {
           "code": "028260",
@@ -3301,7 +3397,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 969.75
         },
         {
           "code": "028050",
@@ -3334,7 +3431,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1412.43
         },
         {
           "code": "003490",
@@ -3367,7 +3465,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 661.84
         },
         {
           "code": "018260",
@@ -3400,7 +3499,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1933.87
         },
         {
           "code": "035420",
@@ -3433,7 +3533,8 @@
             15,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1208.71
         },
         {
           "code": "353200",
@@ -3466,7 +3567,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 602.36
         },
         {
           "code": "010120",
@@ -3499,7 +3601,8 @@
             4,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 536.37
         },
         {
           "code": "007660",
@@ -3532,7 +3635,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 306.49
         },
         {
           "code": "034730",
@@ -3565,7 +3669,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 573.26
         },
         {
           "code": "078930",
@@ -3598,7 +3703,8 @@
             8,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 194.78
         },
         {
           "code": "483650",
@@ -3631,7 +3737,8 @@
             4,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 115.95
         },
         {
           "code": "030000",
@@ -3664,7 +3771,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 105.42
         },
         {
           "code": "003670",
@@ -3697,7 +3805,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 726.93
         },
         {
           "code": "006400",
@@ -3730,7 +3839,8 @@
             7,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1864.96
         },
         {
           "code": "003160",
@@ -3763,7 +3873,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 79.84
         },
         {
           "code": "016360",
@@ -3796,7 +3907,8 @@
             5,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 183.12
         },
         {
           "code": "000720",
@@ -3829,7 +3941,8 @@
             10,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 268.85
         },
         {
           "code": "039490",
@@ -3862,7 +3975,8 @@
             3,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 458.92
         },
         {
           "code": "005387",
@@ -3895,7 +4009,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 86.92
         },
         {
           "code": "088980",
@@ -3928,7 +4043,8 @@
             8,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 52.31
         },
         {
           "code": "192820",
@@ -3961,7 +4077,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 325.01
         },
         {
           "code": "066570",
@@ -3994,7 +4111,8 @@
             12,
             1
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 868.89
         }
       ]
     },
@@ -4031,7 +4149,8 @@
             4,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1110.0
         },
         {
           "code": "323280",
@@ -4064,7 +4183,8 @@
             10,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 235.55
         },
         {
           "code": "263860",
@@ -4097,7 +4217,8 @@
             6,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 6025.1
         },
         {
           "code": "052400",
@@ -4130,7 +4251,8 @@
             3,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 319.29
         },
         {
           "code": "203650",
@@ -4163,7 +4285,8 @@
             3,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1166.14
         },
         {
           "code": "0158J0",
@@ -4196,7 +4319,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1072.24
         },
         {
           "code": "100790",
@@ -4229,7 +4353,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1678.13
         },
         {
           "code": "114190",
@@ -4262,7 +4387,8 @@
             9,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 419.31
         },
         {
           "code": "456160",
@@ -4295,7 +4421,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 237.27
         },
         {
           "code": "048410",
@@ -4328,7 +4455,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 115.02
         },
         {
           "code": "035900",
@@ -4361,7 +4489,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 422.25
         },
         {
           "code": "005290",
@@ -4394,7 +4523,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 81.83
         },
         {
           "code": "0158S0",
@@ -4427,7 +4557,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 165.84
         },
         {
           "code": "009520",
@@ -4460,7 +4591,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 68.24
         },
         {
           "code": "036930",
@@ -4493,7 +4625,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 684.22
         },
         {
           "code": "240810",
@@ -4526,7 +4659,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 217.0
         },
         {
           "code": "007390",
@@ -4559,7 +4693,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 95.38
         },
         {
           "code": "383310",
@@ -4592,7 +4727,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 64.02
         },
         {
           "code": "028300",
@@ -4625,7 +4761,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 114.38
         },
         {
           "code": "347850",
@@ -4658,7 +4795,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 320.32
         },
         {
           "code": "204620",
@@ -4691,7 +4829,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 30.05
         },
         {
           "code": "293490",
@@ -4724,7 +4863,8 @@
             3,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 65.97
         },
         {
           "code": "0007C0",
@@ -4757,7 +4897,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 175.47
         },
         {
           "code": "122870",
@@ -4790,7 +4931,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 62.08
         },
         {
           "code": "247540",
@@ -4823,7 +4965,8 @@
             12,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1062.33
         },
         {
           "code": "252990",
@@ -4856,7 +4999,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 79.04
         },
         {
           "code": "058470",
@@ -4889,7 +5033,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 184.45
         },
         {
           "code": "471800",
@@ -4922,7 +5067,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 497.22
         },
         {
           "code": "491000",
@@ -4955,7 +5101,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 189.11
         }
       ],
       "foreign_net_sell": [
@@ -4990,7 +5137,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 828.44
         },
         {
           "code": "310210",
@@ -5023,7 +5171,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 368.0
         },
         {
           "code": "000250",
@@ -5056,7 +5205,8 @@
             7,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1052.23
         },
         {
           "code": "445680",
@@ -5089,7 +5239,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 312.74
         },
         {
           "code": "486990",
@@ -5122,7 +5273,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 472.5
         },
         {
           "code": "226950",
@@ -5155,7 +5307,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 335.68
         },
         {
           "code": "141080",
@@ -5188,7 +5341,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 222.38
         },
         {
           "code": "087010",
@@ -5221,7 +5375,8 @@
             3,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 368.18
         },
         {
           "code": "140410",
@@ -5254,7 +5409,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 224.64
         },
         {
           "code": "241710",
@@ -5287,7 +5443,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 90.45
         },
         {
           "code": "290550",
@@ -5320,7 +5477,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 180.49
         },
         {
           "code": "222800",
@@ -5353,7 +5511,8 @@
             3,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 405.24
         },
         {
           "code": "237690",
@@ -5386,7 +5545,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 192.26
         },
         {
           "code": "119850",
@@ -5419,7 +5579,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 169.61
         },
         {
           "code": "178320",
@@ -5483,7 +5644,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 225.35
         },
         {
           "code": "067920",
@@ -5516,7 +5678,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 271.33
         },
         {
           "code": "214370",
@@ -5549,7 +5712,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 74.88
         },
         {
           "code": "273940",
@@ -5582,7 +5746,8 @@
             3,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 2907.94
         },
         {
           "code": "189300",
@@ -5615,7 +5780,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 66.42
         },
         {
           "code": "027360",
@@ -5648,7 +5814,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 578.86
         },
         {
           "code": "376900",
@@ -5681,7 +5848,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 105.84
         },
         {
           "code": "033790",
@@ -5714,7 +5882,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 98.04
         }
       ],
       "institution_net_buy": [
@@ -5749,7 +5918,8 @@
             12,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1062.33
         },
         {
           "code": "086520",
@@ -5782,7 +5952,8 @@
             4,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1110.0
         },
         {
           "code": "078600",
@@ -5815,7 +5986,8 @@
             3,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 533.65
         },
         {
           "code": "000250",
@@ -5848,7 +6020,8 @@
             7,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1052.23
         },
         {
           "code": "121600",
@@ -5881,7 +6054,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 295.97
         },
         {
           "code": "347700",
@@ -5914,7 +6088,8 @@
             7,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 733.95
         },
         {
           "code": "445680",
@@ -5947,7 +6122,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 312.74
         },
         {
           "code": "035900",
@@ -5980,7 +6156,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 422.25
         },
         {
           "code": "095610",
@@ -6013,7 +6190,8 @@
             3,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 362.3
         },
         {
           "code": "226950",
@@ -6046,7 +6224,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 335.68
         },
         {
           "code": "099320",
@@ -6079,7 +6258,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 136.62
         },
         {
           "code": "295310",
@@ -6112,7 +6292,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 185.31
         },
         {
           "code": "178320",
@@ -6176,7 +6357,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 312.5
         },
         {
           "code": "119850",
@@ -6209,7 +6391,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 169.61
         },
         {
           "code": "073490",
@@ -6242,7 +6425,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 124.46
         },
         {
           "code": "358570",
@@ -6275,7 +6459,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 125.76
         },
         {
           "code": "058610",
@@ -6308,7 +6493,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 338.96
         },
         {
           "code": "486990",
@@ -6341,7 +6527,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 472.5
         },
         {
           "code": "100790",
@@ -6374,7 +6561,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 1678.13
         },
         {
           "code": "340450",
@@ -6407,7 +6595,8 @@
             3,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 329.95
         },
         {
           "code": "458870",
@@ -6440,7 +6629,8 @@
             4,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 162.31
         },
         {
           "code": "0088M0",
@@ -6473,7 +6663,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 248.36
         },
         {
           "code": "475960",
@@ -6506,7 +6697,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 99.13
         },
         {
           "code": "0053F0",
@@ -6539,7 +6731,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 109.49
         },
         {
           "code": "122640",
@@ -6572,7 +6765,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 110.54
         },
         {
           "code": "170790",
@@ -6605,7 +6799,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 211.6
         },
         {
           "code": "042000",
@@ -6638,7 +6833,8 @@
             3,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 143.9
         },
         {
           "code": "236200",
@@ -6671,7 +6867,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 78.85
         }
       ],
       "institution_net_sell": [
@@ -6706,7 +6903,8 @@
             7,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 687.23
         },
         {
           "code": "263860",
@@ -6739,7 +6937,8 @@
             6,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 6025.1
         },
         {
           "code": "448900",
@@ -6772,7 +6971,8 @@
             4,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 287.18
         },
         {
           "code": "456160",
@@ -6805,7 +7005,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 237.27
         },
         {
           "code": "039030",
@@ -6838,7 +7039,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 248.99
         },
         {
           "code": "319660",
@@ -6871,7 +7073,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 107.32
         },
         {
           "code": "005290",
@@ -6904,7 +7107,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 81.83
         },
         {
           "code": "204620",
@@ -6937,7 +7141,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 30.05
         },
         {
           "code": "490470",
@@ -6970,7 +7175,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 127.5
         },
         {
           "code": "471800",
@@ -7003,7 +7209,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 497.22
         },
         {
           "code": "098120",
@@ -7036,7 +7243,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 37.12
         },
         {
           "code": "006730",
@@ -7069,7 +7277,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 34.68
         },
         {
           "code": "030530",
@@ -7102,7 +7311,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 289.83
         },
         {
           "code": "144960",
@@ -7135,7 +7345,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 43.06
         },
         {
           "code": "498150",
@@ -7168,7 +7379,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 122.56
         },
         {
           "code": "171090",
@@ -7201,7 +7413,8 @@
             2,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 35.73
         },
         {
           "code": "033790",
@@ -7234,7 +7447,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 98.04
         },
         {
           "code": "053800",
@@ -7267,7 +7481,8 @@
             3,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 4720.63
         },
         {
           "code": "218410",
@@ -7300,7 +7515,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 268.06
         },
         {
           "code": "115440",
@@ -7333,7 +7549,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 120.65
         },
         {
           "code": "041460",
@@ -7366,7 +7583,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 85.6
         },
         {
           "code": "064760",
@@ -7399,7 +7617,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 50.06
         },
         {
           "code": "252990",
@@ -7432,7 +7651,8 @@
             1,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 79.04
         },
         {
           "code": "425420",
@@ -7465,7 +7685,8 @@
             0,
             0
           ],
-          "google_news_capped": false
+          "google_news_capped": false,
+          "turnover_eok": 93.19
         }
       ]
     }
@@ -18085,5 +18306,77 @@
       "date": "2026-12-30",
       "signals": []
     }
+  },
+  "signal_stats": {
+    "since": "2026-12-30",
+    "days": 1,
+    "rows": [
+      {
+        "kind": "card_buy",
+        "recorded": 9,
+        "d5": null,
+        "d20": null
+      },
+      {
+        "kind": "joint_buy",
+        "recorded": 34,
+        "d5": null,
+        "d20": null
+      },
+      {
+        "kind": "pivot_up",
+        "recorded": 20,
+        "d5": null,
+        "d20": null
+      },
+      {
+        "kind": "day60_up",
+        "recorded": 10,
+        "d5": null,
+        "d20": null
+      },
+      {
+        "kind": "week52_up",
+        "recorded": 3,
+        "d5": null,
+        "d20": null
+      },
+      {
+        "kind": "surge",
+        "recorded": 24,
+        "d5": null,
+        "d20": null
+      },
+      {
+        "kind": "card_sell",
+        "recorded": 0,
+        "d5": null,
+        "d20": null
+      },
+      {
+        "kind": "joint_sell",
+        "recorded": 23,
+        "d5": null,
+        "d20": null
+      },
+      {
+        "kind": "pivot_down",
+        "recorded": 0,
+        "d5": null,
+        "d20": null
+      },
+      {
+        "kind": "day60_down",
+        "recorded": 0,
+        "d5": null,
+        "d20": null
+      },
+      {
+        "kind": "week52_down",
+        "recorded": 1,
+        "d5": null,
+        "d20": null
+      }
+    ]
   }
 }

@@ -69,7 +69,8 @@ def _day(foreign, institution, sign='5', diff='-500'):
 
 def test_day_uses_sign_and_treats_blank_as_unknown():
     assert summarize_day(_day('100', '200'), '2026-12-30') == {
-        'foreign_eok': 1, 'institution_eok': 2, 'pension_eok': None, 'change_pct': -5}
+        'foreign_eok': 1, 'institution_eok': 2, 'pension_eok': None, 'turnover_eok': None, 'change_pct': -5}
+    assert summarize_day([{**_day('100', '200')[0], 'acml_tr_pbmn': '1945185208350'}], '2026-12-30')['turnover_eok'] == 19451.85
     assert summarize_day([{**_day('100', '200')[0], 'fund_ntby_tr_pbmn': '-150'}], '2026-12-30')['pension_eok'] == -1.5
     assert summarize_day(_day('', ''), '2026-12-30')['foreign_eok'] is None
     assert summarize_day(_day('1', '1'), None) is None

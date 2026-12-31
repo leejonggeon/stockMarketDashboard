@@ -17,6 +17,7 @@ def summarize_day(rows: list[dict] | None, day: str | None) -> dict | None:
         return None
     foreign, institution = to_number(row.get('frgn_ntby_tr_pbmn')), to_number(row.get('orgn_ntby_tr_pbmn'))
     pension = to_number(row.get('fund_ntby_tr_pbmn'))
+    turnover = to_number(row.get('acml_tr_pbmn'))
     close, diff = to_number(row.get('stck_clpr')), to_number(row.get('prdy_vrss'))
     change = None
     if close and diff is not None:
@@ -25,6 +26,8 @@ def summarize_day(rows: list[dict] | None, day: str | None) -> dict | None:
     return {'foreign_eok': None if foreign is None else foreign / 100,
             'institution_eok': None if institution is None else institution / 100,
             'pension_eok': None if pension is None else pension / 100,
+            # 순매수는 백만원, 거래대금은 원 단위로 온다.
+            'turnover_eok': round(turnover / 1e8, 2) if turnover else None,
             'change_pct': change}
 
 
@@ -58,7 +61,7 @@ def apply_daily_flow(markets: dict, days: dict, flow_date: str | None) -> tuple[
                 # 둘 다 0이면 아직 집계되지 않은 당일 행일 수 있어 확정값으로 보지 않는다.
                 confirmed = None not in amounts.values() and any(amounts.values())
                 if confirmed:
-                    row = {**row, **amounts, 'pension_eok': daily['pension_eok'],
+                    row = {**row, **amounts, 'pension_eok': daily['pension_eok'], 'turnover_eok': daily['turnover_eok'],
                            'net_amount_eok': amounts[f'{investor}_eok']}
                     if sign * row['net_amount_eok'] <= 0:
                         continue

@@ -57,6 +57,21 @@ def _fetch_chart(code: str, cutoff: date, period: str, lookback_days: int) -> li
     return body['output2']
 
 
+def fetch_index_bars(index_code: str, cutoff: date) -> list[dict]:
+    """시장 지수의 최근 일봉을 가져옵니다. 한 번에 최대 50거래일이 옵니다."""
+    body = _request_with_retry(
+        f'{_base_url()}/uapi/domestic-stock/v1/quotations/inquire-daily-indexchartprice',
+        {'authorization': f'Bearer {_get_token()}', 'appkey': os.environ['KIS_APP_KEY'],
+         'appsecret': os.environ['KIS_APP_SECRET'], 'tr_id': 'FHKUP03500100', 'custtype': 'P'},
+        {'FID_COND_MRKT_DIV_CODE': 'U', 'FID_INPUT_ISCD': index_code,
+         'FID_INPUT_DATE_1': (cutoff - timedelta(days=90)).strftime('%Y%m%d'),
+         'FID_INPUT_DATE_2': cutoff.strftime('%Y%m%d'), 'FID_PERIOD_DIV_CODE': 'D'},
+    ).json()
+    if body.get('rt_cd') != '0':
+        raise RuntimeError(f"KIS 지수 일봉 조회 실패: {body.get('msg_cd')}")
+    return body['output2']
+
+
 def _base_url() -> str:
     return _BASE_URLS[os.environ.get('KIS_ENV', 'paper')]
 

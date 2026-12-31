@@ -8,6 +8,7 @@
   4. 동시 순매수·순매도 종목에서 체크할 종목 카드를 규칙으로 선정
   5. docs/data.json 에 기록 (GitHub Pages가 그대로 서빙)
   6. 신규 진입 비교용으로 거래일별 Top 30 종목코드를 data/top30_history.jsonl 에 저장
+  7. 신호가 나온 종목과 이후 수익률을 data/signal_history.jsonl 에 저장
 
 사용 예:
     python -m src.build_dashboard
@@ -23,11 +24,12 @@ from src.collectors.investor_flow import (
 from src.collectors.news import (
     fetch_google_dates, fetch_news_articles, is_capped, summarize_dates, trend_window_start,
 )
-from src.config import FLOW_RANK_GROUPS, NEWS_GOOGLE_MAX_RESULTS, NEWS_NAVER_MAX_RESULTS
+from src.config import FLOW_RANK_GROUPS, MARKET_CODES, NEWS_GOOGLE_MAX_RESULTS, NEWS_NAVER_MAX_RESULTS
 from src.daily_flow import apply_daily_flow
 from src.highlights import build_highlights, guarded
 from src.price_signal import price_signals
 from src.scoring import attach_news_signal
+from src.signal_history import track_signals
 from src.top30_history import load_history, mark_new_entries, record_lists
 from src.volume import KST, closed_bar_cutoff, volume_signal
 
@@ -78,7 +80,9 @@ def _collect_news_signal(name: str, end: str) -> tuple[dict, list[dict] | None]:
     return signal, articles
 
 
-def build(end: str | None = None) -> dict:
+def build(end: str | None = None, daily_bars: dict[str, list[dict]] | None = None) -> dict:
+    """daily_bars를 넘기면 조회한 종목별 일봉을 담아 성과 계산에서 다시 조회하지 않게 한다."""
+    daily_bars = {} if daily_bars is None else daily_bars
     now = datetime.now(KST)
     end = end or now.date().isoformat()
     cutoff = closed_bar_cutoff(date.fromisoformat(end), now)
@@ -87,7 +91,7 @@ def build(end: str | None = None) -> dict:
     get_weekly = guarded('주봉', lambda code: fetch_weekly_bars(code, cutoff))
 
     markets = {}
-    for market, code in [('KOSPI', '0001'), ('KOSDAQ', '1001')]:
+    for market, code in MARKET_CODES.items():
         markets[market] = {}
         for group, (investor, side) in FLOW_RANK_GROUPS.items():
             rows = fetch_flow_ranking(investor, side, market_code=code).to_dict('records')
@@ -111,7 +115,7 @@ def build(end: str | None = None) -> dict:
                     continue
                 news_cache[row['code']], articles[row['code']] = _collect_news_signal(row['name'], end)
                 try:
-                    bars = fetch_daily_volumes(row['code'], cutoff)
+                    bars = daily_bars[row['code']] = fetch_daily_volumes(row['code'], cutoff)
                     volumes[row['code']] = volume_signal(bars, cutoff)
                 except Exception as exc:
                     print(f"[경고] {row['code']} 거래량 조회 실패: {exc}", file=sys.stderr)
@@ -139,7 +143,13 @@ def build(end: str | None = None) -> dict:
 
 
 def main() -> None:
-    data = build()
+    daily_bars: dict[str, list[dict]] = {}
+    data = build(daily_bars=daily_bars)
+    try:
+        data['signal_stats'] = track_signals(data, daily_bars)
+    except Exception as exc:
+        print(f'[경고] 신호 이력 처리 실패: {exc!r}', file=sys.stderr)
+        data['signal_stats'] = None
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     (DOCS_DIR / 'data.json').write_text(
         json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8',

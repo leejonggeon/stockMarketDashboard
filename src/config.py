@@ -13,6 +13,9 @@ PERIODS = {
 # 각 기간별 상위 몇 종목을 대시보드에 노출할지
 TOP_N = 20
 
+# KIS 업종 코드 (순위 조회와 지수 일봉에 공통으로 사용)
+MARKET_CODES = {'KOSPI': '0001', 'KOSDAQ': '1001'}
+
 # 외국인(1)/기관계(2) × 순매수상위(0)/순매도상위(1) 조합 — KIS 가집계 API 그룹 키
 FLOW_RANK_GROUPS = {
     'foreign_net_buy': ('1', '0'),

@@ -138,6 +138,14 @@ td small { display: block; }
 td.positive { color: var(--up); }
 td.negative { color: var(--down); }
 
+.stats-scroll { overflow-x: auto; }
+#signal-stats p { color: #b7c3d4; font-size: .8rem; line-height: 1.6; }
+#signal-stats th:first-child, #signal-stats td:first-child { text-align: left; }
+#signal-stats td:nth-child(2) { text-align: right; }
+#signal-stats td .up { color: #ff7a7a; }
+#signal-stats td .down { color: #7fabff; }
+td.pending { color: var(--muted); }
+
 .sparkline {
   display: inline-flex;
   align-items: flex-end;

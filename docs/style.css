@@ -79,8 +79,8 @@ h1 { margin: 0; font-size: 1.4rem; }
 a.stock-link { color: inherit; text-decoration-color: #5b6b85; text-underline-offset: 3px; }
 a.stock-link:hover { color: #9fc0ff; }
 .highlight-card .nowrap { white-space: nowrap; }
-.highlight-card .up, td small .up { color: #ff7a7a; }
-.highlight-card .down, td small .down { color: #7fabff; }
+.highlight-card .up, td small .up, td small.up { color: #ff7a7a; }
+.highlight-card .down, td small .down, td small.down { color: #7fabff; }
 .highlight-card .caution dt { color: #f0b94d; }
 .new-tag { border: 1px solid #f0b94d; border-radius: 4px; color: #f0b94d; font-size: .7rem; margin-left: 6px; padding: 0 4px; }
 td small.streak, .highlight-card small.streak { color: #5fd6bd; }

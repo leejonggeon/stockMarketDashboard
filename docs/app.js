@@ -80,6 +80,21 @@ function streakText(item, direction) {
   return `동시 ${direction} ${item.joint_days}일${item.joint_days_capped ? ' 이상' : '째'}`;
 }
 
+function breakoutNotes(code) {
+  const breakout = dashboardData.breakouts?.[code];
+  if (!breakout || breakout.date !== volumeDate) return [];
+  return breakout.signals.map(({ kind, side, date, price, kept }) => {
+    const up = side === 'up';
+    const extreme = up ? '신고가' : '신저가';
+    const text = {
+      pivot: () => `${up ? '전고점 돌파' : '전저점 붕괴'} (${date.slice(5)} ${price.toLocaleString('ko-KR')}원)`,
+      day60: () => `60일 ${extreme}`,
+      week52: () => `52주 ${extreme}${kept ? ' 유지' : ''}`,
+    }[kind]();
+    return el('small', `breakout ${side}`, text);
+  });
+}
+
 function reportContent(report) {
   if (!report) return ['조회 실패'];
   if (!report.total) return ['최근 180일 리포트 없음'];
@@ -122,6 +137,7 @@ function highlightCard(card) {
     Number.isFinite(card.volume_ratio) ? `5일 평균의 ${volumeRatio(card.volume_ratio)}` : '비교 불가',
     ...(Number.isFinite(card.change_pct) ? [' · 주가 ', signed(card.change_pct, 2), '%'] : []),
     ...(card.volume_date && card.volume_date !== volumeDate ? [el('small', '', `${card.volume_date.slice(5)} 마감`)] : []),
+    ...breakoutNotes(card.code),
   ]);
   add('리포트', reportContent(card.report));
   add('뉴스', [
@@ -266,6 +282,7 @@ function renderTable(rows, joint) {
       <td>${newsCell(r.google_news_count, r.google_news_trend, max, r.google_news_capped)}</td>
     `;
     tr.children[1].prepend(stockLink(r));
+    tr.children[1].append(...breakoutNotes(r.code));
     if (currentInvestor !== 'foreign' && Number.isFinite(r.pension_eok)) {
       tr.children[joint ? 3 : 2].append(el('small', '', '(연기금 ', signed(r.pension_eok, 2), ')'));
     }

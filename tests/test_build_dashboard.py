@@ -16,8 +16,12 @@ def test_build_records_flow_fetch_time_and_markets():
          patch('src.build_dashboard.build_highlights', side_effect=RuntimeError('장애')), \
          patch('src.build_dashboard.fetch_investor_days', return_value=[]), \
          patch('src.build_dashboard.fetch_daily_volumes', return_value=[]), \
+         patch('src.build_dashboard.fetch_weekly_bars', side_effect=RuntimeError('장애')), \
+         patch('src.build_dashboard.price_signals', return_value={'signals': []}) as signals, \
          patch('src.build_dashboard.volume_signal', return_value={'days': []}):
         data = build_dashboard.build('2026-12-31')
+    assert signals.call_args.args[1] is None
+    assert data['breakouts'] == {'005930': {'signals': []}}
     assert pd.Timestamp(data['flow_fetched_at']).year >= 2026
     assert len(data['flow_fetched_at']) == len('2026-12-31 14:05')
     assert set(data['markets']) == {'KOSPI', 'KOSDAQ'}

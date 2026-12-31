@@ -32,18 +32,28 @@ _http = requests.Session()
 
 
 def fetch_daily_volumes(code: str, cutoff: date) -> list[dict]:
+    # 한 번에 최대 100개만 오므로 약 98거래일인 145일을 요청한다.
+    return _fetch_chart(code, cutoff, 'D', 145)
+
+
+def fetch_weekly_bars(code: str, cutoff: date) -> list[dict]:
+    return _fetch_chart(code, cutoff, 'W', 420)
+
+
+def _fetch_chart(code: str, cutoff: date, period: str, lookback_days: int) -> list[dict]:
     resp = _request_with_retry(
         f'{_base_url()}/uapi/domestic-stock/v1/quotations/inquire-daily-itemchartprice',
         {'authorization': f'Bearer {_get_token()}', 'appkey': os.environ['KIS_APP_KEY'],
          'appsecret': os.environ['KIS_APP_SECRET'], 'tr_id': 'FHKST03010100', 'custtype': 'P'},
         {'FID_COND_MRKT_DIV_CODE': 'J', 'FID_INPUT_ISCD': code,
-         'FID_INPUT_DATE_1': (cutoff - timedelta(days=90)).strftime('%Y%m%d'),
-         'FID_INPUT_DATE_2': cutoff.strftime('%Y%m%d'), 'FID_PERIOD_DIV_CODE': 'D',
-         'FID_ORG_ADJ_PRC': '1'},
+         'FID_INPUT_DATE_1': (cutoff - timedelta(days=lookback_days)).strftime('%Y%m%d'),
+         'FID_INPUT_DATE_2': cutoff.strftime('%Y%m%d'), 'FID_PERIOD_DIV_CODE': period,
+         # 0은 수정주가로, 액면분할 전후의 가격과 거래량을 비교할 수 있다.
+         'FID_ORG_ADJ_PRC': '0'},
     )
     body = resp.json()
     if body.get('rt_cd') != '0':
-        raise RuntimeError(f"KIS 일봉 조회 실패: {body.get('msg_cd')}")
+        raise RuntimeError(f"KIS {'일봉' if period == 'D' else '주봉'} 조회 실패: {body.get('msg_cd')}")
     return body['output2']
 
 

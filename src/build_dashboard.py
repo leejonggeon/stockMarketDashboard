@@ -18,7 +18,7 @@ from datetime import date, datetime, time
 from pathlib import Path
 
 from src.collectors.investor_flow import (
-    fetch_daily_volumes, fetch_flow_ranking, fetch_investor_days, fetch_opinions,
+    fetch_daily_volumes, fetch_flow_ranking, fetch_investor_days, fetch_opinions, fetch_weekly_bars,
 )
 from src.collectors.news import (
     fetch_google_dates, fetch_news_articles, is_capped, summarize_dates, trend_window_start,
@@ -26,6 +26,7 @@ from src.collectors.news import (
 from src.config import FLOW_RANK_GROUPS, NEWS_GOOGLE_MAX_RESULTS, NEWS_NAVER_MAX_RESULTS
 from src.daily_flow import apply_daily_flow
 from src.highlights import build_highlights, guarded
+from src.price_signal import price_signals
 from src.scoring import attach_news_signal
 from src.top30_history import load_history, mark_new_entries, record_lists
 from src.volume import KST, closed_bar_cutoff, volume_signal
@@ -82,6 +83,8 @@ def build(end: str | None = None) -> dict:
     end = end or now.date().isoformat()
     cutoff = closed_bar_cutoff(date.fromisoformat(end), now)
     volumes = {}
+    breakouts = {}
+    get_weekly = guarded('주봉', lambda code: fetch_weekly_bars(code, cutoff))
 
     markets = {}
     for market, code in [('KOSPI', '0001'), ('KOSDAQ', '1001')]:
@@ -108,9 +111,15 @@ def build(end: str | None = None) -> dict:
                     continue
                 news_cache[row['code']], articles[row['code']] = _collect_news_signal(row['name'], end)
                 try:
-                    volumes[row['code']] = volume_signal(fetch_daily_volumes(row['code'], cutoff), cutoff)
+                    bars = fetch_daily_volumes(row['code'], cutoff)
+                    volumes[row['code']] = volume_signal(bars, cutoff)
                 except Exception as exc:
                     print(f"[경고] {row['code']} 거래량 조회 실패: {exc}", file=sys.stderr)
+                    continue
+                try:
+                    breakouts[row['code']] = price_signals(bars, get_weekly(row['code']), cutoff)
+                except Exception as exc:
+                    print(f"[경고] {row['code']} 가격 신호 계산 실패: {exc!r}", file=sys.stderr)
             groups[group] = attach_news_signal(candidates, news_cache)
 
     end_day = date.fromisoformat(end)
@@ -126,7 +135,7 @@ def build(end: str | None = None) -> dict:
     return {'generated_at': end, 'flow_fetched_at': flow_time.strftime('%Y-%m-%d %H:%M'),
             'flow_trade_date': flow_trade_date, 'flow_excluded': flow_excluded,
             'top30_compared_date': top30_compared_date, 'highlights': highlights,
-            'markets': markets, 'volumes': volumes}
+            'markets': markets, 'volumes': volumes, 'breakouts': breakouts}
 
 
 def main() -> None:

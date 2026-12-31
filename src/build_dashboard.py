@@ -2,10 +2,11 @@
 
 실행 순서:
     1. KIS 장중 가집계에서 시장별 외국인·기관 순매수·순매도 상위 30개 조회
-  2. 추출된 종목별로 뉴스 언급량(건수)+최근 추이를 네이버 뉴스 API로 수집
+  2. 금액을 일별 집계로 바꾸고 매매 방향이 반대인 종목은 순위에서 제외
+  3. 추출된 종목별로 뉴스 언급량(건수)+최근 추이를 네이버 뉴스 API로 수집
      (점수로 합산하지 않고 별도 항목으로 그대로 표시)
-  3. 동시 순매수 종목에서 체크할 종목 카드를 규칙으로 선정
-  4. docs/data.json 에 기록 (GitHub Pages가 그대로 서빙)
+  4. 동시 순매수·순매도 종목에서 체크할 종목 카드를 규칙으로 선정
+  5. docs/data.json 에 기록 (GitHub Pages가 그대로 서빙)
 
 사용 예:
     python -m src.build_dashboard
@@ -22,7 +23,8 @@ from src.collectors.news import (
     fetch_google_dates, fetch_news_articles, is_capped, summarize_dates, trend_window_start,
 )
 from src.config import FLOW_RANK_GROUPS, NEWS_GOOGLE_MAX_RESULTS, NEWS_NAVER_MAX_RESULTS
-from src.highlights import build_highlights
+from src.daily_flow import apply_daily_flow
+from src.highlights import build_highlights, guarded
 from src.scoring import attach_news_signal
 from src.volume import KST, closed_bar_cutoff, volume_signal
 
@@ -88,6 +90,10 @@ def build(end: str | None = None) -> dict:
             print(f'{market} {group}: {len(rows)}종목', flush=True)
     flow_time = datetime.now(KST)
     flow_trade_date = _flow_trade_date(flow_time)
+    get_days = guarded('일별 수급', lambda code: fetch_investor_days(code, max_attempts=3))
+    codes = dict.fromkeys(row['code'] for groups in markets.values() for rows in groups.values() for row in rows)
+    days = {code: get_days(code) for code in codes}
+    markets, flow_excluded = apply_daily_flow(markets, days, flow_trade_date)
     news_cache: dict[str, dict] = {}
     articles: dict[str, list[dict] | None] = {}
     for groups in markets.values():
@@ -105,8 +111,7 @@ def build(end: str | None = None) -> dict:
     end_day = date.fromisoformat(end)
     try:
         highlights = build_highlights(
-            markets, volumes, articles, end_day, flow_trade_date,
-            lambda code: fetch_investor_days(code, max_attempts=2),
+            markets, volumes, articles, end_day, days,
             lambda code: fetch_opinions(code, end_day, max_attempts=2),
         )
     except Exception as exc:
@@ -114,7 +119,7 @@ def build(end: str | None = None) -> dict:
         highlights = None
 
     return {'generated_at': end, 'flow_fetched_at': flow_time.strftime('%Y-%m-%d %H:%M'),
-            'flow_trade_date': flow_trade_date, 'highlights': highlights,
+            'flow_trade_date': flow_trade_date, 'flow_excluded': flow_excluded, 'highlights': highlights,
             'markets': markets, 'volumes': volumes}
 
 

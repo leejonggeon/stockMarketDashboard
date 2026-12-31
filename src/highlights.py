@@ -1,11 +1,13 @@
-"""동시 순매수 종목 중 체크할 종목을 규칙으로 고릅니다. 신호는 점수로 합산하지 않습니다."""
+"""동시 순매수·순매도 종목 중 거래량이 급증한 체크할 종목을 규칙으로 고릅니다."""
 import re
 import sys
 from datetime import date, timedelta
 
+from src.daily_flow import summarize_day, to_number
+
 MIN_SIGNALS = 2
-MAX_CARDS = 6
-VOLUME_SURGE = 1.5
+MAX_CARDS = 10
+VOLUME_SURGE = 2
 REPORT_DAYS = 30
 NEWS_DAYS = 3
 
@@ -62,13 +64,6 @@ def summarize_news(name: str, articles: list[dict] | None, end: date, capped: bo
     return result
 
 
-def _number(value) -> float | None:
-    try:
-        return float(str(value).strip())
-    except ValueError:
-        return None
-
-
 def summarize_reports(opinions: list[dict] | None, end: date) -> dict | None:
     """증권사별로 최근 30일의 마지막 목표가 변경 1건만 상향·하향으로 센다."""
     if opinions is None:
@@ -77,7 +72,7 @@ def summarize_reports(opinions: list[dict] | None, end: date) -> dict | None:
     since = (end - timedelta(days=REPORT_DAYS)).strftime('%Y%m%d')
     by_broker: dict[str, list[tuple[str, float]]] = {}
     for row in sorted(opinions, key=lambda r: r['stck_bsop_date']):
-        target = _number(row.get('hts_goal_prc'))
+        target = to_number(row.get('hts_goal_prc'))
         if target:
             by_broker.setdefault(row['mbcr_name'].strip(), []).append((row['stck_bsop_date'], target))
 
@@ -103,23 +98,7 @@ def summarize_reports(opinions: list[dict] | None, end: date) -> dict | None:
     return result
 
 
-def summarize_day(rows: list[dict] | None, day: str | None) -> dict | None:
-    """일별 투자자 자료에서 해당 거래일의 순매수(억원)와 등락률을 꺼낸다. 미집계면 None."""
-    row = next((r for r in rows or [] if day and r.get('stck_bsop_date') == day.replace('-', '')), None)
-    if row is None:
-        return None
-    foreign, institution = _number(row.get('frgn_ntby_tr_pbmn')), _number(row.get('orgn_ntby_tr_pbmn'))
-    close, diff = _number(row.get('stck_clpr')), _number(row.get('prdy_vrss'))
-    change = None
-    if close and diff is not None:
-        diff = -abs(diff) if row.get('prdy_vrss_sign') in ('4', '5') else abs(diff)
-        change = round(diff / (close - diff) * 100, 2)
-    return {'foreign_eok': None if foreign is None else foreign / 100,
-            'institution_eok': None if institution is None else institution / 100,
-            'change_pct': change}
-
-
-def _guarded(label: str, fetch):
+def guarded(label: str, fetch):
     """연속 3회 실패하면 남은 조회를 건너뛰어 장애가 빌드 시간을 잡아먹지 않게 한다."""
     failures = 0
 
@@ -139,53 +118,63 @@ def _guarded(label: str, fetch):
     return call
 
 
-def build_highlights(markets: dict, volumes: dict, articles: dict, end: date, flow_date: str | None,
-                     fetch_days, fetch_opinions) -> dict:
-    """articles는 {code: 기사 목록 또는 None(조회 실패)}이다."""
-    get_days = _guarded('일별 수급', fetch_days)
-    get_opinions = _guarded('투자의견', fetch_opinions)
+def sort_by_interest(cards: list[dict]) -> list[dict]:
+    """거래량 비율, 등락폭, 뉴스 건수, 최근 리포트 유무의 순위를 같은 비중으로 더해 작은 순으로 정렬한다."""
+    metrics = {c['code']: (c['volume_ratio'], abs(c['change_pct'] or 0), c['news_count'] or 0,
+                           bool(c['report'] and c['report']['recent'])) for c in cards}
+
+    def rank_sum(code: str) -> int:
+        return sum(sum(other[i] > value for other in metrics.values()) for i, value in enumerate(metrics[code]))
+
+    return sorted(cards, key=lambda c: (rank_sum(c['code']), -c['volume_ratio'], c['code']))
+
+
+def build_highlights(markets: dict, volumes: dict, articles: dict, end: date, days: dict, fetch_opinions) -> dict:
+    """markets는 일별 집계를 반영한 순위, articles는 {code: 기사 목록 또는 None(조회 실패)}이다."""
+    get_opinions = guarded('투자의견', fetch_opinions)
     result = {}
     for market, groups in markets.items():
-        foreign = {r['code']: r for r in groups['foreign_net_buy']}
-        institution = {r['code']: r for r in groups['institution_net_buy']}
-        pool = [r for r in {**institution, **foreign}.values()
-                if (r['foreign_eok'] or 0) > 0 and (r['institution_eok'] or 0) > 0]
-        qualified, reversed_count = [], 0
-        for row in pool:
-            code = row['code']
-            days = get_days(code)
-            daily = summarize_day(days, flow_date)
-            # 둘 다 0이면 아직 집계되지 않은 당일 행일 수 있어 확정값으로 보지 않는다.
-            confirmed = (bool(daily) and None not in (daily['foreign_eok'], daily['institution_eok'])
-                         and any((daily['foreign_eok'], daily['institution_eok'])))
-            amounts = daily if confirmed else row
-            if confirmed and min(amounts['foreign_eok'], amounts['institution_eok']) <= 0:
-                reversed_count += 1
-                continue
-
-            volume = volumes.get(code) or {}
-            ratio = volume.get('daily')
-            volume_date = (volume.get('days') or [None])[-1]
-            report = summarize_reports(get_opinions(code), end)
-            news = summarize_news(row['name'], articles.get(code), end, bool(row.get('news_capped')))
-            signals = {
-                'flow': code in foreign and code in institution,
-                'volume': None if ratio is None else ratio >= VOLUME_SURGE,
-                'report': None if report is None else report['up'] > report['down'],
-                'news': None if news is None else news['positive'] is not None,
-            }
-            if sum(v is True for v in signals.values()) < MIN_SIGNALS:
-                continue
-            qualified.append({
-                'code': code, 'name': row['name'], 'signals': signals,
-                'foreign_eok': amounts['foreign_eok'], 'institution_eok': amounts['institution_eok'],
-                'flow_confirmed': confirmed,
-                'volume_ratio': ratio, 'volume_date': volume_date,
-                'change_pct': (summarize_day(days, volume_date) or {}).get('change_pct'),
-                'report': report, 'news': news,
-            })
-        qualified.sort(key=lambda c: (-sum(v is True for v in c['signals'].values()),
-                                      -min(c['foreign_eok'], c['institution_eok']), c['code']))
-        result[market] = {'pool': len(pool), 'reversed': reversed_count,
-                          'qualified': len(qualified), 'cards': qualified[:MAX_CARDS]}
+        qualified, pools = [], {}
+        for side, sign in (('buy', 1), ('sell', -1)):
+            foreign = {r['code']: r for r in groups[f'foreign_net_{side}']}
+            institution = {r['code']: r for r in groups[f'institution_net_{side}']}
+            pool = [r for r in {**institution, **foreign}.values()
+                    if sign * (r['foreign_eok'] or 0) > 0 and sign * (r['institution_eok'] or 0) > 0]
+            pools[side] = len(pool)
+            for row in pool:
+                code = row['code']
+                volume = volumes.get(code) or {}
+                ratio = volume.get('daily')
+                volume_date = (volume.get('days') or [None])[-1]
+                if ratio is None or ratio < VOLUME_SURGE:
+                    continue
+                report = summarize_reports(get_opinions(code), end)
+                news = summarize_news(row['name'], articles.get(code), end, bool(row.get('news_capped')))
+                if side == 'sell':
+                    signals = {'flow': True, 'volume': True}
+                else:
+                    signals = {
+                        'flow': code in foreign and code in institution,
+                        'volume': True,
+                        'report': None if report is None else report['up'] > report['down'],
+                        'news': None if news is None else news['positive'] is not None,
+                    }
+                if sum(v is True for v in signals.values()) < MIN_SIGNALS:
+                    continue
+                qualified.append({
+                    'code': code, 'name': row['name'], 'side': side, 'signals': signals,
+                    'foreign_eok': row['foreign_eok'], 'institution_eok': row['institution_eok'],
+                    'flow_confirmed': row['flow_confirmed'],
+                    'volume_ratio': ratio, 'volume_date': volume_date,
+                    'change_pct': (summarize_day(days.get(code), volume_date) or {}).get('change_pct'),
+                    'report': report, 'news': news,
+                    'news_count': row.get('news_count'), 'news_capped': bool(row.get('news_capped')),
+                })
+        shown = sort_by_interest(qualified)[:MAX_CARDS]
+        result[market] = {
+            'pool': pools['buy'], 'qualified': sum(c['side'] == 'buy' for c in qualified),
+            'cards': [c for c in shown if c['side'] == 'buy'],
+            'sell_pool': pools['sell'], 'sell_qualified': sum(c['side'] == 'sell' for c in qualified),
+            'sell_cards': [c for c in shown if c['side'] == 'sell'],
+        }
     return result

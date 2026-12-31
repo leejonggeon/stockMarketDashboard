@@ -11,8 +11,12 @@ async function loadData() {
   dashboardData = await res.json();
   if (!res.ok || !dashboardData?.markets?.KOSPI || !dashboardData?.markets?.KOSDAQ) throw new Error('시장별 자료 없음');
   volumeDate = Object.values(dashboardData.volumes || {}).map(v => v?.days?.at(-1)).filter(Boolean).sort().at(-1);
+  const flowRows = Object.values(dashboardData.markets).flatMap(groups => Object.values(groups).flat());
+  const flowSource = flowRows.some(row => row.flow_confirmed)
+    ? `${dashboardData.flow_trade_date} 일별 집계${flowRows.every(row => row.flow_confirmed) ? '' : '(일부 장중 추정)'}`
+    : 'KIS 장중 가집계(추정)';
   document.getElementById('flow-basis').textContent =
-    `수급 기준: KIS 장중 가집계 · ${dashboardData.flow_fetched_at ? dashboardData.flow_fetched_at + ' 조회' : '조회 시각 정보 없음'}`;
+    `수급 기준: ${flowSource} · ${dashboardData.flow_fetched_at ? dashboardData.flow_fetched_at + ' 조회' : '조회 시각 정보 없음'}`;
   document.getElementById('volume-basis').textContent =
     `거래량 기준: ${volumeDate ? volumeDate + ' 마감' : '자료 없음'} · 갱신일 ${dashboardData.generated_at}`;
   render();
@@ -90,9 +94,10 @@ function highlightCard(card) {
     list.append(el('div', className, term, el('dd', '', ...content)));
   };
   const { signals, news } = card;
+  const sell = card.side === 'sell';
   add('수급', signals.flow, [
     '외국인 ', signed(card.foreign_eok, 1), ' · 기관 ', signed(card.institution_eok, 1), '억원',
-    el('small', '', card.flow_confirmed ? '금액은 일별 집계, 상위 30 여부는 장중 가집계 기준' : '장중 추정'),
+    el('small', '', !card.flow_confirmed ? '장중 추정' : sell ? '일별 집계' : '금액은 일별 집계, 상위 30 여부는 장중 가집계 기준'),
   ]);
   add('거래량', signals.volume, [
     Number.isFinite(card.volume_ratio) ? `5일 평균의 ${volumeRatio(card.volume_ratio)}` : '비교 불가',
@@ -100,32 +105,42 @@ function highlightCard(card) {
     ...(card.volume_date ? [el('small', '', `${card.volume_date.slice(5)} 마감`)] : []),
   ]);
   add('리포트', signals.report, reportContent(card.report));
-  add('뉴스', signals.news, newsContent(news));
+  add('뉴스', signals.news, [
+    ...newsContent(news),
+    ...(Number.isFinite(card.news_count) ? [el('small', '', `최근 7일 네이버 언급 ${card.news_count}건${card.news_capped ? ' 이상' : ''}`)] : []),
+  ]);
   if (news?.caution) {
     add('주의 기사', false, [articleLink(news.caution), ...(news.caution_count > 1 ? [` 외 ${news.caution_count - 1}건`] : [])], 'caution');
   }
   const count = Object.values(signals).filter(v => v === true).length;
-  return el('article', 'highlight-card', el('h3', '', card.name, el('span', 'signal-count', `신호 ${count}/4`)), list);
+  return el('article', 'highlight-card', el('h4', '', card.name, el('span', 'signal-count', sell ? '순매도 · 거래량 급등' : `신호 ${count}/4`)), list);
 }
 
 function renderHighlights() {
   const section = document.getElementById('highlights');
   const data = dashboardData.highlights?.[currentMarket];
-  section.hidden = !data;
-  if (!data) return;
-  const parts = [`수급 거래일 ${dashboardData.flow_trade_date || '미확인'}`, `장중 가집계 동시 순매수 ${data.pool}종목 중 조건 충족 ${data.qualified}종목`];
-  if (data.qualified > data.cards.length) parts.push(`상위 ${data.cards.length}개 표시`);
-  if (data.reversed) parts.push(`일별 집계에서 동시 순매수가 아닌 ${data.reversed}종목 제외`);
-  document.getElementById('highlights-summary').textContent = parts.join(' · ');
-  document.getElementById('highlight-cards').replaceChildren(...(data.cards.length
-    ? data.cards.map(highlightCard)
-    : [el('p', '', '신호가 2개 이상 겹친 종목이 없습니다.')]));
+  section.hidden = !data?.cards.length && !data?.sell_cards?.length;
+  if (section.hidden) return;
+  const sellCards = data.sell_cards || [];
+  const total = data.qualified + (data.sell_qualified ?? 0);
+  const shown = data.cards.length + sellCards.length;
+  document.getElementById('highlights-summary').textContent = [
+    `수급 거래일 ${dashboardData.flow_trade_date || '미확인'}`,
+    `동시 순매수 ${data.pool}종목 중 조건 충족 ${data.qualified}종목`,
+    `동시 순매도 ${data.sell_pool ?? 0}종목 중 조건 충족 ${data.sell_qualified ?? 0}종목`,
+    ...(total > shown ? [`관심도 상위 ${shown}개 표시`] : []),
+  ].join(' · ');
+  for (const [id, cards] of [['highlight-buy', data.cards], ['highlight-sell', sellCards]]) {
+    const group = document.getElementById(id);
+    group.hidden = !cards.length;
+    group.querySelector('.card-grid').replaceChildren(...cards.map(highlightCard));
+  }
   setHighlightsExpanded(false);
 }
 
 function setHighlightsExpanded(expanded) {
   const more = document.getElementById('highlights-more');
-  const rest = document.querySelectorAll('.highlight-card').length - 3;
+  const rest = document.querySelectorAll('.highlight-card:nth-child(n+4)').length;
   document.getElementById('highlights').classList.toggle('expanded', expanded);
   more.hidden = rest <= 0;
   more.setAttribute('aria-expanded', String(expanded));
@@ -142,12 +157,13 @@ function render() {
   document.getElementById('scope').hidden = false;
   document.getElementById('scope').textContent = `${currentMarket === 'KOSPI' ? '코스피' : '코스닥'} · ` + (joint
     ? `동시 ${direction} ${rows.length}종목`
-    : `${currentInvestor === 'foreign' ? '외국인' : '기관'} ${direction} 금액 상위 ${rows.length}종목`);
+    : `${currentInvestor === 'foreign' ? '외국인' : '기관'} ${direction} ${rows.length}종목`);
   const note = document.getElementById('scope-note');
-  note.hidden = !joint;
+  const excluded = dashboardData.flow_excluded?.[currentMarket]?.[`${currentInvestor}_net_${currentSide}`];
   note.textContent = joint
     ? `외국인 또는 기관 ${direction} 상위 30개 목록에 포함된 종목 중, 두 투자자 금액이 모두 ${direction} 방향인 종목만 보여 주므로 30종목보다 적을 수 있습니다. 순위는 두 금액 중 작은 쪽의 절댓값 순입니다.`
-    : '';
+    : `장중 가집계 상위 30개 후보를 일별 집계 금액순으로 정렬했습니다.${excluded ? ` 일별 집계에서 ${direction}가 아닌 ${excluded}종목은 뺐습니다.` : ''}`;
+  note.hidden = !joint && !rows.some(row => row.flow_confirmed) && !excluded;
   updateJointCount(groups);
   document.getElementById('flow-group').colSpan = joint ? 2 : 1;
   document.getElementById('amount-label').textContent = joint || currentInvestor === 'foreign' ? '외국인' : '기관';
@@ -208,7 +224,7 @@ function newsCell(count, trend, max, capped) {
 
 function volumeRatio(value) {
   if (!Number.isFinite(value)) return '비교 불가';
-  const marker = value >= 1.5 ? '▲ ' : value <= 0.67 ? '▼ ' : '';
+  const marker = value >= 2 ? '▲ 급등 ' : value <= 0.67 ? '▼ ' : '';
   return `${marker}${value.toFixed(2)}배`;
 }
 
@@ -223,7 +239,7 @@ function renderTable(rows, joint) {
     const max = Math.max(1, ...(r.news_trend || []), ...(r.google_news_trend || []));
     tr.innerHTML = `
       <td>${i + 1}</td>
-      <td>${r.name}</td>
+      <td>${r.name}${r.flow_confirmed ? '' : '<small>수급 장중 추정</small>'}</td>
       ${(joint ? [r.foreign_eok, r.institution_eok] : [r.net_amount_eok]).map(v => `<td class="${amountClass}">${v.toLocaleString('ko-KR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>`).join('')}
       <td>${volumeRatio(volume?.daily)}${last && last !== volumeDate ? `<small>${last} 마감</small>` : ''}</td>
       <td>${volumeRatio(volume?.weekly)}</td>

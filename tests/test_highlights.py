@@ -3,7 +3,10 @@ from datetime import date
 import pandas as pd
 import pytest
 
-from src.highlights import build_highlights, classify_title, summarize_day, summarize_news, summarize_reports
+from src.daily_flow import apply_daily_flow, summarize_day
+from src.highlights import (
+    build_highlights, classify_title, guarded, sort_by_interest, summarize_news, summarize_reports,
+)
 
 END = date(2026, 12, 31)
 
@@ -75,20 +78,82 @@ def test_day_uses_sign_and_treats_blank_as_unknown():
 
 def _markets(codes):
     rows = [{'code': c, 'name': c, 'foreign_eok': 10.0, 'institution_eok': 5.0} for c in codes]
-    return {'KOSPI': {'foreign_net_buy': rows, 'institution_net_buy': rows}}
+    return {'KOSPI': {'foreign_net_buy': [{**r, 'net_amount_eok': 10.0} for r in rows],
+                      'institution_net_buy': [{**r, 'net_amount_eok': 5.0} for r in rows],
+                      'foreign_net_sell': [], 'institution_net_sell': []}}
 
 
 def _run(codes, fetch_days, fetch_opinions=lambda code: []):
     volumes = {c: {'daily': 2.0, 'days': ['2026-12-30']} for c in codes}
-    return build_highlights(_markets(codes), volumes, {c: [] for c in codes}, END, '2026-12-30',
-                            fetch_days, fetch_opinions)['KOSPI']
+    get_days = guarded('일별 수급', fetch_days)
+    days = {c: get_days(c) for c in codes}
+    markets, _ = apply_daily_flow(_markets(codes), days, '2026-12-30')
+    return build_highlights(markets, volumes, {c: [] for c in codes}, END, days, fetch_opinions)['KOSPI']
+
+
+def test_daily_flow_replaces_amounts_drops_reversed_and_resorts():
+    def rows(*codes):
+        return [{'code': c, 'name': c, 'net_amount_eok': -9.0, 'foreign_eok': -9.0, 'institution_eok': 1.0} for c in codes]
+    days = {'A': _day('5750', '-100'), 'B': _day('-100', '0'), 'C': _day('-300', '700'), 'D': None, 'E': _day('', '')}
+    markets, excluded = apply_daily_flow({'KOSPI': {'foreign_net_sell': rows(*'ABCDE')}}, days, '2026-12-30')
+    result = markets['KOSPI']['foreign_net_sell']
+    assert [(r['code'], r['net_amount_eok'], r['flow_confirmed']) for r in result] == [
+        ('D', -9, False), ('E', -9, False), ('C', -3, True), ('B', -1, True)]
+    assert result[2]['institution_eok'] == 7
+    assert excluded == {'KOSPI': {'foreign_net_sell': 1}}
 
 
 def test_reversed_daily_flow_is_excluded():
     result = _run(['A', 'B'], lambda code: _day('-3618', '49140') if code == 'A' else _day('300', '200'))
     assert [c['code'] for c in result['cards']] == ['B']
-    assert result['reversed'] == 1
+    assert result['pool'] == 1
     assert result['cards'][0]['flow_confirmed'] and result['cards'][0]['foreign_eok'] == 3
+
+
+def test_cards_need_joint_flow_and_doubled_volume():
+    def row(code, foreign, institution):
+        return {'code': code, 'name': code, 'foreign_eok': foreign, 'institution_eok': institution, 'flow_confirmed': True}
+    buys = [row('B1', 5.0, 5.0), row('B2', 5.0, 5.0)]
+    sells = [row('S1', -1.0, -9.0), row('S2', -5.0, -5.0), row('S3', -5.0, 5.0), row('S4', -5.0, -5.0), row('S5', -5.0, -5.0)]
+    markets = {'KOSPI': {'foreign_net_buy': buys, 'institution_net_buy': buys,
+                         'foreign_net_sell': sells, 'institution_net_sell': []}}
+    ratios = {'B1': 1.99, 'B2': 2.0, 'S1': 2.0, 'S2': 3.0, 'S3': 3.0, 'S4': 1.99}
+    result = build_highlights(markets, {c: {'daily': v} for c, v in ratios.items()}, {}, END, {}, lambda code: [])['KOSPI']
+    assert [c['code'] for c in result['cards']] == ['B2']
+    assert [c['code'] for c in result['sell_cards']] == ['S2', 'S1']
+    assert (result['sell_pool'], result['sell_qualified']) == (4, 2)
+
+
+def test_other_signals_do_not_replace_doubled_volume():
+    rows = [{'code': 'A', 'name': '종목', 'foreign_eok': 5.0, 'institution_eok': 5.0, 'flow_confirmed': True}]
+    markets = {'KOSPI': {'foreign_net_buy': rows, 'institution_net_buy': rows,
+                         'foreign_net_sell': [], 'institution_net_sell': []}}
+    articles = {'A': [{'stamp': pd.Timestamp('2026-12-31'), 'title': '종목, 100억 수주', 'link': 'https://example.com'}]}
+    for volumes in ({'A': {'daily': 1.99}}, {}):
+        result = build_highlights(markets, volumes, articles, END, {}, lambda code: [])['KOSPI']
+        assert (result['pool'], result['qualified'], result['cards']) == (1, 0, [])
+
+
+def test_interest_order_weighs_four_metrics_equally():
+    def card(code, ratio, change, count, recent):
+        return {'code': code, 'volume_ratio': ratio, 'change_pct': change, 'news_count': count,
+                'report': None if recent is None else {'recent': recent}}
+    cards = [card('volume', 9.0, 1.0, 1, 0), card('rest', 2.0, -8.0, 50, 2), card('unknown', 3.0, None, None, None)]
+    assert [c['code'] for c in sort_by_interest(cards)] == ['rest', 'volume', 'unknown']
+
+
+def test_buy_and_sell_cards_share_limit_of_ten():
+    def rows(prefix, sign):
+        return [{'code': f'{prefix}{i}', 'name': f'{prefix}{i}', 'foreign_eok': sign, 'institution_eok': sign,
+                 'flow_confirmed': True} for i in range(7)]
+    buys, sells = rows('B', 5.0), rows('S', -5.0)
+    markets = {'KOSPI': {'foreign_net_buy': buys, 'institution_net_buy': buys,
+                         'foreign_net_sell': sells, 'institution_net_sell': sells}}
+    volumes = {f'{p}{i}': {'daily': base + i} for p, base in (('B', 2.0), ('S', 2.5)) for i in range(7)}
+    result = build_highlights(markets, volumes, {}, END, {}, lambda code: [])['KOSPI']
+    assert (result['qualified'], result['sell_qualified']) == (7, 7)
+    assert [c['code'] for c in result['cards']] == ['B6', 'B5', 'B4', 'B3', 'B2']
+    assert [c['code'] for c in result['sell_cards']] == ['S6', 'S5', 'S4', 'S3', 'S2']
 
 
 def test_uncounted_day_and_malformed_rows_do_not_drop_cards():
@@ -107,6 +172,6 @@ def test_lookup_failures_stay_unknown_and_stop_after_three():
 
     result = _run(list('ABCDEFGH'), broken, broken)
     assert len(calls) == 6
-    assert result['qualified'] == 8 and len(result['cards']) == 6
+    assert result['qualified'] == 8 and len(result['cards']) == 8
     assert result['cards'][0]['signals']['report'] is None
     assert not result['cards'][0]['flow_confirmed']

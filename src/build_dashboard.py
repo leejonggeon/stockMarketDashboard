@@ -92,7 +92,9 @@ def build(end: str | None = None) -> dict:
             print(f'{market} {group}: {len(rows)}종목', flush=True)
     flow_time = datetime.now(KST)
     flow_trade_date = _flow_trade_date(flow_time)
-    get_days = guarded('일별 수급', lambda code: fetch_investor_days(code, max_attempts=3))
+    # 연기금 금액은 날짜를 지정하는 상세 조회에만 있다.
+    detail_day = flow_trade_date and flow_trade_date.replace('-', '')
+    get_days = guarded('일별 수급', lambda code: fetch_investor_days(code, detail_day, max_attempts=3))
     codes = dict.fromkeys(row['code'] for groups in markets.values() for rows in groups.values() for row in rows)
     days = {code: get_days(code) for code in codes}
     markets, flow_excluded = apply_daily_flow(markets, days, flow_trade_date)

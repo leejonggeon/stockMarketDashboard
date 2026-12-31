@@ -78,10 +78,10 @@ h1 { margin: 0; font-size: 1.4rem; }
 .highlight-card a { color: #9fc0ff; }
 a.stock-link { color: inherit; text-decoration-color: #5b6b85; text-underline-offset: 3px; }
 a.stock-link:hover { color: #9fc0ff; }
-.highlight-card .up { color: #ff7a7a; }
-.highlight-card .down { color: #7fabff; }
+.highlight-card .nowrap { white-space: nowrap; }
+.highlight-card .up, td small .up { color: #ff7a7a; }
+.highlight-card .down, td small .down { color: #7fabff; }
 .highlight-card .caution dt { color: #f0b94d; }
-.hit { display: block; width: fit-content; border: 1px solid #36bea1; border-radius: 4px; color: #5fd6bd; font-size: .7rem; line-height: 1.4; padding: 0 4px; }
 .new-tag { border: 1px solid #f0b94d; border-radius: 4px; color: #f0b94d; font-size: .7rem; margin-left: 6px; padding: 0 4px; }
 td small.streak, .highlight-card small.streak { color: #5fd6bd; }
 #highlights-more { display: none; }

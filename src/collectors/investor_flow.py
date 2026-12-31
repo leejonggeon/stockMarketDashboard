@@ -218,13 +218,14 @@ def fetch_flow_ranking(investor_type: str, rank_sort: str, max_attempts: int = 5
     if body.get('rt_cd') != '0':
         raise RuntimeError(f"KIS 순거래대금 조회 실패: {body.get('msg_cd')}")
     rows = body['output']
-    columns = ['code', 'name', 'net_amount_eok', 'foreign_eok', 'institution_eok']
+    columns = ['code', 'name', 'net_amount_eok', 'foreign_eok', 'institution_eok', 'pension_eok']
     if not rows:
         return pd.DataFrame(columns=columns)
 
     df = pd.DataFrame(rows)
     # KIS 가집계 거래대금은 백만원 단위이며 100백만원이 1억원이다.
-    for key, raw in [('foreign_eok', 'frgn_ntby_tr_pbmn'), ('institution_eok', 'orgn_ntby_tr_pbmn')]:
+    for key, raw in [('foreign_eok', 'frgn_ntby_tr_pbmn'), ('institution_eok', 'orgn_ntby_tr_pbmn'),
+                     ('pension_eok', 'fund_ntby_tr_pbmn')]:
         df[key] = pd.to_numeric(df.get(raw), errors='coerce') / 100
     df['net_amount_eok'] = df['foreign_eok' if investor_type == '1' else 'institution_eok']
     df = df.dropna(subset=['net_amount_eok']).sort_values('net_amount_eok', ascending=rank_sort == '1', kind='stable')

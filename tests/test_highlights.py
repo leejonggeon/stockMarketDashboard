@@ -69,7 +69,8 @@ def _day(foreign, institution, sign='5', diff='-500'):
 
 def test_day_uses_sign_and_treats_blank_as_unknown():
     assert summarize_day(_day('100', '200'), '2026-12-30') == {
-        'foreign_eok': 1, 'institution_eok': 2, 'change_pct': -5}
+        'foreign_eok': 1, 'institution_eok': 2, 'pension_eok': None, 'change_pct': -5}
+    assert summarize_day([{**_day('100', '200')[0], 'fund_ntby_tr_pbmn': '-150'}], '2026-12-30')['pension_eok'] == -1.5
     assert summarize_day(_day('', ''), '2026-12-30')['foreign_eok'] is None
     assert summarize_day(_day('1', '1'), None) is None
 
@@ -126,6 +127,12 @@ def test_reversed_daily_flow_is_excluded():
     assert result['pool'] == 1
     assert result['cards'][0]['flow_confirmed'] and result['cards'][0]['foreign_eok'] == 3
     assert result['cards'][0]['joint_days'] == 1
+
+
+def test_pension_amount_reaches_rows_and_cards():
+    result = _run(['A'], lambda code: [{**_day('300', '200')[0], 'fund_ntby_tr_pbmn': '-50'}])
+    assert result['cards'][0]['pension_eok'] == -0.5
+    assert result['cards'][0]['institution_eok'] == 2
 
 
 def test_cards_need_joint_flow_and_doubled_volume():

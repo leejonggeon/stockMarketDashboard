@@ -55,7 +55,8 @@
           "news_count": 60,
           "news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 45.38
         },
         {
           "code": "011200",
@@ -91,7 +92,8 @@
           "news_count": 141,
           "news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 122.78
         },
         {
           "code": "207940",
@@ -135,7 +137,8 @@
           "news_count": 958,
           "news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 484.02
         },
         {
           "code": "352820",
@@ -176,7 +179,8 @@
           "news_count": 437,
           "news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 16.93
         },
         {
           "code": "051910",
@@ -220,7 +224,8 @@
           "news_count": 260,
           "news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 146.17
         }
       ],
       "sell_pool": 16,
@@ -270,7 +275,8 @@
           "news_count": 21,
           "news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 26.02
         },
         {
           "code": "0007C0",
@@ -310,7 +316,8 @@
           "news_count": 210,
           "news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "247540",
@@ -350,7 +357,8 @@
           "news_count": 527,
           "news_capped": false,
           "joint_days": 3,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 73.69
         },
         {
           "code": "178320",
@@ -390,7 +398,8 @@
           "news_count": 72,
           "news_capped": false,
           "joint_days": 3,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 40.73
         },
         {
           "code": "086520",
@@ -426,7 +435,8 @@
           "news_count": 654,
           "news_capped": false,
           "joint_days": 3,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 33.9
         }
       ],
       "sell_pool": 7,
@@ -464,7 +474,8 @@
           "news_count": 33,
           "news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -1.95
         }
       ]
     }
@@ -502,7 +513,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 78.88
         },
         {
           "code": "003670",
@@ -534,7 +546,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -68.63
         },
         {
           "code": "028260",
@@ -566,7 +579,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -21.15
         },
         {
           "code": "079550",
@@ -598,7 +612,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 18.83
         },
         {
           "code": "207940",
@@ -630,7 +645,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 484.02
         },
         {
           "code": "003490",
@@ -662,7 +678,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -31.32
         },
         {
           "code": "007660",
@@ -694,7 +711,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -56.78
         },
         {
           "code": "034730",
@@ -726,7 +744,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 12.15
         },
         {
           "code": "352820",
@@ -758,7 +777,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 16.93
         },
         {
           "code": "128940",
@@ -790,7 +810,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 1.07
         },
         {
           "code": "267260",
@@ -822,7 +843,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -19.55
         },
         {
           "code": "010140",
@@ -854,7 +876,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -11.65
         },
         {
           "code": "272210",
@@ -886,7 +909,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 4,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 54.68
         },
         {
           "code": "035720",
@@ -918,7 +942,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -49.2
         },
         {
           "code": "000810",
@@ -950,7 +975,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 20.77
         },
         {
           "code": "000100",
@@ -982,7 +1008,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 6.28
         },
         {
           "code": "096770",
@@ -1014,7 +1041,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 2,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 22.12
         },
         {
           "code": "443060",
@@ -1046,7 +1074,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 4.33
         },
         {
           "code": "011200",
@@ -1070,7 +1099,8 @@
           "google_news_trend": null,
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 122.78
         },
         {
           "code": "002380",
@@ -1102,7 +1132,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -5.67
         },
         {
           "code": "042660",
@@ -1134,7 +1165,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 3.13
         },
         {
           "code": "066970",
@@ -1166,7 +1198,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 3,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 3.92
         },
         {
           "code": "005490",
@@ -1198,7 +1231,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 117.78
         },
         {
           "code": "028670",
@@ -1230,7 +1264,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 45.38
         },
         {
           "code": "078930",
@@ -1262,7 +1297,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -43.71
         },
         {
           "code": "010130",
@@ -1294,7 +1330,8 @@
           ],
           "google_news_capped": true,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 38.29
         },
         {
           "code": "000150",
@@ -1326,7 +1363,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -49.75
         },
         {
           "code": "051910",
@@ -1358,7 +1396,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 146.17
         },
         {
           "code": "003550",
@@ -1390,7 +1429,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 30.75
         }
       ],
       "foreign_net_sell": [
@@ -1424,7 +1464,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 653.6
         },
         {
           "code": "009150",
@@ -1456,7 +1497,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -642.13
         },
         {
           "code": "005935",
@@ -1488,7 +1530,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 2,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -19.63
         },
         {
           "code": "005380",
@@ -1520,7 +1563,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 281.95
         },
         {
           "code": "0126Z0",
@@ -1552,7 +1596,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 152.33
         },
         {
           "code": "278470",
@@ -1584,7 +1629,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 121.27
         },
         {
           "code": "010060",
@@ -1616,7 +1662,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.74
         },
         {
           "code": "006800",
@@ -1648,7 +1695,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 130.46
         },
         {
           "code": "373220",
@@ -1680,7 +1728,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 202.6
         },
         {
           "code": "071050",
@@ -1712,7 +1761,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 45.94
         },
         {
           "code": "066570",
@@ -1744,7 +1794,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 2,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -3.75
         },
         {
           "code": "039490",
@@ -1776,7 +1827,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -114.24
         },
         {
           "code": "298040",
@@ -1808,7 +1860,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -27.17
         },
         {
           "code": "055550",
@@ -1840,7 +1893,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 65.58
         },
         {
           "code": "010120",
@@ -1872,7 +1926,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -25.61
         },
         {
           "code": "034020",
@@ -1904,7 +1959,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 79.89
         },
         {
           "code": "047810",
@@ -1936,7 +1992,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 18.65
         },
         {
           "code": "012450",
@@ -1968,7 +2025,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 82.34
         },
         {
           "code": "047040",
@@ -2000,7 +2058,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -0.64
         },
         {
           "code": "011070",
@@ -2032,7 +2091,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.25
         },
         {
           "code": "353200",
@@ -2064,7 +2124,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -22.69
         },
         {
           "code": "000270",
@@ -2096,7 +2157,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 68.73
         },
         {
           "code": "028050",
@@ -2128,7 +2190,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -1.54
         }
       ],
       "institution_net_buy": [
@@ -2162,7 +2225,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 484.02
         },
         {
           "code": "068270",
@@ -2194,7 +2258,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 291.72
         },
         {
           "code": "0126Z0",
@@ -2226,7 +2291,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 152.33
         },
         {
           "code": "373220",
@@ -2258,7 +2324,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 202.6
         },
         {
           "code": "005380",
@@ -2290,7 +2357,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 281.95
         },
         {
           "code": "005490",
@@ -2322,7 +2390,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 117.78
         },
         {
           "code": "011200",
@@ -2346,7 +2415,8 @@
           "google_news_trend": null,
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 122.78
         },
         {
           "code": "051910",
@@ -2378,7 +2448,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 146.17
         },
         {
           "code": "047050",
@@ -2410,7 +2481,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 86.34
         },
         {
           "code": "009830",
@@ -2442,7 +2514,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 39.0
         },
         {
           "code": "352820",
@@ -2474,7 +2547,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 16.93
         },
         {
           "code": "006800",
@@ -2506,7 +2580,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 130.46
         },
         {
           "code": "010060",
@@ -2538,7 +2613,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.74
         },
         {
           "code": "090460",
@@ -2570,7 +2646,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 37.43
         },
         {
           "code": "004170",
@@ -2602,7 +2679,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 3.88
         },
         {
           "code": "322000",
@@ -2634,7 +2712,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -3.38
         },
         {
           "code": "181710",
@@ -2666,7 +2745,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 57.84
         },
         {
           "code": "011780",
@@ -2698,7 +2778,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 30.8
         },
         {
           "code": "071050",
@@ -2730,7 +2811,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 45.94
         },
         {
           "code": "450080",
@@ -2762,7 +2844,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 4,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 55.18
         },
         {
           "code": "004020",
@@ -2794,7 +2877,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 63.13
         },
         {
           "code": "028670",
@@ -2826,7 +2910,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 45.38
         },
         {
           "code": "138040",
@@ -2858,7 +2943,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 16.66
         },
         {
           "code": "086280",
@@ -2890,7 +2976,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 31.59
         },
         {
           "code": "009420",
@@ -2922,7 +3009,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 44.4
         },
         {
           "code": "055550",
@@ -2954,7 +3042,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 65.58
         },
         {
           "code": "475150",
@@ -2986,7 +3075,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "000270",
@@ -3018,7 +3108,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 68.73
         },
         {
           "code": "001440",
@@ -3042,7 +3133,8 @@
           "google_news_trend": null,
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 23.68
         },
         {
           "code": "086790",
@@ -3074,7 +3166,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 40.99
         }
       ],
       "institution_net_sell": [
@@ -3108,7 +3201,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 139.85
         },
         {
           "code": "005930",
@@ -3140,7 +3234,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 653.6
         },
         {
           "code": "009150",
@@ -3172,7 +3267,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -642.13
         },
         {
           "code": "005935",
@@ -3204,7 +3300,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 2,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -19.63
         },
         {
           "code": "402340",
@@ -3236,7 +3333,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -114.73
         },
         {
           "code": "028260",
@@ -3268,7 +3366,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -21.15
         },
         {
           "code": "028050",
@@ -3300,7 +3399,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -1.54
         },
         {
           "code": "003490",
@@ -3332,7 +3432,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -31.32
         },
         {
           "code": "018260",
@@ -3364,7 +3465,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -43.74
         },
         {
           "code": "035420",
@@ -3396,7 +3498,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -96.76
         },
         {
           "code": "353200",
@@ -3428,7 +3531,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -22.69
         },
         {
           "code": "010120",
@@ -3460,7 +3564,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -25.61
         },
         {
           "code": "007660",
@@ -3492,7 +3597,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -56.78
         },
         {
           "code": "034730",
@@ -3524,7 +3630,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 12.15
         },
         {
           "code": "078930",
@@ -3556,7 +3663,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -43.71
         },
         {
           "code": "483650",
@@ -3588,7 +3696,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 4.56
         },
         {
           "code": "030000",
@@ -3620,7 +3729,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -35.83
         },
         {
           "code": "003670",
@@ -3652,7 +3762,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -68.63
         },
         {
           "code": "006400",
@@ -3684,7 +3795,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -130.75
         },
         {
           "code": "003160",
@@ -3716,7 +3828,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -16.14
         },
         {
           "code": "016360",
@@ -3748,7 +3861,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -13.0
         },
         {
           "code": "000720",
@@ -3780,7 +3894,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 6.29
         },
         {
           "code": "039490",
@@ -3812,7 +3927,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -114.24
         },
         {
           "code": "005387",
@@ -3844,7 +3960,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -8.75
         },
         {
           "code": "088980",
@@ -3876,7 +3993,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 2,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 1.78
         },
         {
           "code": "192820",
@@ -3908,7 +4026,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -38.58
         },
         {
           "code": "066570",
@@ -3940,7 +4059,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 2,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -3.75
         }
       ]
     },
@@ -3976,7 +4096,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 3,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 33.9
         },
         {
           "code": "323280",
@@ -4008,7 +4129,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 3,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 5.03
         },
         {
           "code": "263860",
@@ -4040,7 +4162,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 3.13
         },
         {
           "code": "052400",
@@ -4072,7 +4195,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -2.73
         },
         {
           "code": "203650",
@@ -4104,7 +4228,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 7.76
         },
         {
           "code": "0158J0",
@@ -4136,7 +4261,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "100790",
@@ -4168,7 +4294,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 1.85
         },
         {
           "code": "114190",
@@ -4200,7 +4327,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "456160",
@@ -4232,7 +4360,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -16.17
         },
         {
           "code": "048410",
@@ -4264,7 +4393,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 3,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "035900",
@@ -4296,7 +4426,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 26.02
         },
         {
           "code": "005290",
@@ -4328,7 +4459,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -29.46
         },
         {
           "code": "0158S0",
@@ -4360,7 +4492,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "009520",
@@ -4392,7 +4525,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 2,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 1.74
         },
         {
           "code": "036930",
@@ -4424,7 +4558,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 16.54
         },
         {
           "code": "240810",
@@ -4456,7 +4591,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -10.86
         },
         {
           "code": "007390",
@@ -4488,7 +4624,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 5,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 1.92
         },
         {
           "code": "383310",
@@ -4520,7 +4657,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "028300",
@@ -4552,7 +4690,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 3,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 5.31
         },
         {
           "code": "347850",
@@ -4584,7 +4723,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "204620",
@@ -4616,7 +4756,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "293490",
@@ -4648,7 +4789,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 3,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 1.73
         },
         {
           "code": "0007C0",
@@ -4680,7 +4822,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "122870",
@@ -4712,7 +4855,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 3.88
         },
         {
           "code": "247540",
@@ -4744,7 +4888,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 3,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 73.69
         },
         {
           "code": "252990",
@@ -4776,7 +4921,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -0.88
         },
         {
           "code": "058470",
@@ -4808,7 +4954,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -5.76
         },
         {
           "code": "471800",
@@ -4840,7 +4987,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "491000",
@@ -4872,7 +5020,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -0.77
         }
       ],
       "foreign_net_sell": [
@@ -4906,7 +5055,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -29.57
         },
         {
           "code": "310210",
@@ -4938,7 +5088,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 4.88
         },
         {
           "code": "000250",
@@ -4970,7 +5121,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 27.98
         },
         {
           "code": "445680",
@@ -5002,7 +5154,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "486990",
@@ -5034,7 +5187,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 3.16
         },
         {
           "code": "226950",
@@ -5066,7 +5220,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -1.39
         },
         {
           "code": "141080",
@@ -5090,7 +5245,8 @@
           "google_news_trend": null,
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 1.75
         },
         {
           "code": "087010",
@@ -5122,7 +5278,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 6.8
         },
         {
           "code": "140410",
@@ -5154,7 +5311,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.79
         },
         {
           "code": "241710",
@@ -5186,7 +5344,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 19.63
         },
         {
           "code": "290550",
@@ -5218,7 +5377,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 13.68
         },
         {
           "code": "222800",
@@ -5250,7 +5410,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -10.06
         },
         {
           "code": "237690",
@@ -5282,7 +5443,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 20.16
         },
         {
           "code": "119850",
@@ -5314,7 +5476,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -0.21
         },
         {
           "code": "356860",
@@ -5346,7 +5509,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -2.74
         },
         {
           "code": "067920",
@@ -5378,7 +5542,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.21
         },
         {
           "code": "214370",
@@ -5410,7 +5575,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -2.29
         },
         {
           "code": "273940",
@@ -5442,7 +5608,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "189300",
@@ -5474,7 +5641,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.2
         },
         {
           "code": "027360",
@@ -5506,7 +5674,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "376900",
@@ -5538,7 +5707,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "033790",
@@ -5570,7 +5740,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         }
       ],
       "institution_net_buy": [
@@ -5604,7 +5775,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 3,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 73.69
         },
         {
           "code": "086520",
@@ -5636,7 +5808,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 3,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 33.9
         },
         {
           "code": "078600",
@@ -5668,7 +5841,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 34.45
         },
         {
           "code": "000250",
@@ -5700,7 +5874,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 27.98
         },
         {
           "code": "121600",
@@ -5732,7 +5907,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 74.79
         },
         {
           "code": "347700",
@@ -5764,7 +5940,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 19.93
         },
         {
           "code": "178320",
@@ -5796,7 +5973,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 3,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 40.73
         },
         {
           "code": "445680",
@@ -5828,7 +6006,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "035900",
@@ -5860,7 +6039,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 26.02
         },
         {
           "code": "095610",
@@ -5892,7 +6072,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 16.36
         },
         {
           "code": "226950",
@@ -5924,7 +6105,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -1.39
         },
         {
           "code": "099320",
@@ -5956,7 +6138,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 44.38
         },
         {
           "code": "295310",
@@ -5980,7 +6163,8 @@
           "google_news_trend": null,
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 13.42
         },
         {
           "code": "468530",
@@ -6004,7 +6188,8 @@
           "google_news_trend": null,
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -5.74
         },
         {
           "code": "119850",
@@ -6036,7 +6221,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -0.21
         },
         {
           "code": "073490",
@@ -6068,7 +6254,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 4.84
         },
         {
           "code": "358570",
@@ -6092,7 +6279,8 @@
           "google_news_trend": null,
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 5.86
         },
         {
           "code": "058610",
@@ -6116,7 +6304,8 @@
           "google_news_trend": null,
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.53
         },
         {
           "code": "486990",
@@ -6148,7 +6337,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 3.16
         },
         {
           "code": "100790",
@@ -6180,7 +6370,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 1.85
         },
         {
           "code": "340450",
@@ -6212,7 +6403,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "458870",
@@ -6244,7 +6436,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 7.52
         },
         {
           "code": "0088M0",
@@ -6268,7 +6461,8 @@
           "google_news_trend": null,
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "475960",
@@ -6300,7 +6494,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 5.07
         },
         {
           "code": "0053F0",
@@ -6324,7 +6519,8 @@
           "google_news_trend": null,
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "122640",
@@ -6348,7 +6544,8 @@
           "google_news_trend": null,
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 5.36
         },
         {
           "code": "170790",
@@ -6380,7 +6577,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "042000",
@@ -6412,7 +6610,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -0.74
         },
         {
           "code": "236200",
@@ -6436,7 +6635,8 @@
           "google_news_trend": null,
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -6.2
         }
       ],
       "institution_net_sell": [
@@ -6470,7 +6670,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -56.74
         },
         {
           "code": "263860",
@@ -6502,7 +6703,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 3.13
         },
         {
           "code": "448900",
@@ -6526,7 +6728,8 @@
           "google_news_trend": null,
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -1.95
         },
         {
           "code": "456160",
@@ -6558,7 +6761,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -16.17
         },
         {
           "code": "039030",
@@ -6590,7 +6794,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -57.16
         },
         {
           "code": "319660",
@@ -6614,7 +6819,8 @@
           "google_news_trend": null,
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -22.04
         },
         {
           "code": "005290",
@@ -6646,7 +6852,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -29.46
         },
         {
           "code": "204620",
@@ -6678,7 +6885,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "490470",
@@ -6710,7 +6918,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 2,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -0.93
         },
         {
           "code": "471800",
@@ -6742,7 +6951,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "098120",
@@ -6774,7 +6984,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "006730",
@@ -6806,7 +7017,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -6.81
         },
         {
           "code": "030530",
@@ -6838,7 +7050,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.49
         },
         {
           "code": "144960",
@@ -6870,7 +7083,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "498150",
@@ -6902,7 +7116,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "171090",
@@ -6934,7 +7149,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.14
         },
         {
           "code": "033790",
@@ -6966,7 +7182,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 1,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "053800",
@@ -6998,7 +7215,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 2,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "218410",
@@ -7030,7 +7248,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 1.84
         },
         {
           "code": "115440",
@@ -7062,7 +7281,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "041460",
@@ -7094,7 +7314,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 0.0
         },
         {
           "code": "064760",
@@ -7126,7 +7347,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -5.47
         },
         {
           "code": "252990",
@@ -7158,7 +7380,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": -0.88
         },
         {
           "code": "425420",
@@ -7190,7 +7413,8 @@
           ],
           "google_news_capped": false,
           "joint_days": 0,
-          "joint_days_capped": false
+          "joint_days_capped": false,
+          "pension_eok": 1.99
         }
       ]
     }

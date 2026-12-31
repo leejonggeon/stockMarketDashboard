@@ -16,6 +16,7 @@ def summarize_day(rows: list[dict] | None, day: str | None) -> dict | None:
     if row is None:
         return None
     foreign, institution = to_number(row.get('frgn_ntby_tr_pbmn')), to_number(row.get('orgn_ntby_tr_pbmn'))
+    pension = to_number(row.get('fund_ntby_tr_pbmn'))
     close, diff = to_number(row.get('stck_clpr')), to_number(row.get('prdy_vrss'))
     change = None
     if close and diff is not None:
@@ -23,6 +24,7 @@ def summarize_day(rows: list[dict] | None, day: str | None) -> dict | None:
         change = round(diff / (close - diff) * 100, 2)
     return {'foreign_eok': None if foreign is None else foreign / 100,
             'institution_eok': None if institution is None else institution / 100,
+            'pension_eok': None if pension is None else pension / 100,
             'change_pct': change}
 
 
@@ -56,7 +58,8 @@ def apply_daily_flow(markets: dict, days: dict, flow_date: str | None) -> tuple[
                 # 둘 다 0이면 아직 집계되지 않은 당일 행일 수 있어 확정값으로 보지 않는다.
                 confirmed = None not in amounts.values() and any(amounts.values())
                 if confirmed:
-                    row = {**row, **amounts, 'net_amount_eok': amounts[f'{investor}_eok']}
+                    row = {**row, **amounts, 'pension_eok': daily['pension_eok'],
+                           'net_amount_eok': amounts[f'{investor}_eok']}
                     if sign * row['net_amount_eok'] <= 0:
                         continue
                     row['joint_days'], row['joint_days_capped'] = joint_streak(days[row['code']], flow_date)

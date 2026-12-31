@@ -158,6 +158,7 @@ def build_highlights(markets: dict, volumes: dict, articles: dict, end: date, da
                 qualified.append({
                     'code': code, 'name': row['name'], 'side': side, 'signals': signals,
                     'foreign_eok': row['foreign_eok'], 'institution_eok': row['institution_eok'],
+                    'pension_eok': row.get('pension_eok'),
                     'flow_confirmed': row['flow_confirmed'],
                     'joint_days': row.get('joint_days'), 'joint_days_capped': row.get('joint_days_capped'),
                     'volume_ratio': ratio, 'volume_date': volume_date,

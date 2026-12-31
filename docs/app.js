@@ -95,38 +95,41 @@ function newsContent(news) {
   if (!news) return ['조회 실패'];
   const parts = news.positive
     ? [articleLink(news.positive), ...(news.positive_count > 1 ? [` 외 ${news.positive_count - 1}건`] : [])]
-    : ['최근 3일 호재성 기사 후보 없음'];
+    : ['호재성 기사 후보 없음'];
   if (news.truncated) parts.push(el('small', '', '기사가 많아 3일 전체를 확인하지 못했습니다'));
   return parts;
 }
 
 function highlightCard(card) {
   const list = el('dl', '');
-  const add = (label, hit, content, className = '') => {
-    const term = el('dt', '', label);
-    if (hit) term.append(el('span', 'hit', '해당'));
-    list.append(el('div', className, term, el('dd', '', ...content)));
+  const add = (label, content, className = '') => {
+    list.append(el('div', className, el('dt', '', label), el('dd', '', ...content)));
   };
   const { signals, news } = card;
   const sell = card.side === 'sell';
-  const streak = streakText(card, sell ? '순매도' : '순매수');
-  add('수급', signals.flow, [
-    '외국인 ', signed(card.foreign_eok, 1), ' · 기관 ', signed(card.institution_eok, 1), '억원',
-    ...(streak ? [el('small', 'streak', streak)] : []),
-    el('small', '', !card.flow_confirmed ? '장중 추정' : sell ? '일별 집계' : '금액은 일별 집계, 상위 30 여부는 장중 가집계 기준'),
+  // 순매도 카드의 signals.flow는 항상 참이라 실제 목록으로 확인한다.
+  const inBothTop30 = ['foreign', 'institution'].every(investor =>
+    dashboardData.markets[currentMarket][`${investor}_net_${card.side}`].some(row => row.code === card.code));
+  const flowNote = [inBothTop30 ? '동시 상위 30' : '', streakText(card, sell ? '순매도' : '순매수')].filter(Boolean).join(' · ');
+  add('수급', [
+    '외국인 ', signed(card.foreign_eok, 1), ' · 기관 ', signed(card.institution_eok, 1),
+    ...(Number.isFinite(card.pension_eok)
+      ? [' ', el('span', 'nowrap', '(연기금 ', signed(card.pension_eok, 1), ')억원')] : ['억원']),
+    ...(flowNote ? [el('small', 'streak', flowNote)] : []),
+    ...(card.flow_confirmed ? [] : [el('small', '', '장중 추정')]),
   ]);
-  add('거래량', signals.volume, [
+  add('거래량', [
     Number.isFinite(card.volume_ratio) ? `5일 평균의 ${volumeRatio(card.volume_ratio)}` : '비교 불가',
     ...(Number.isFinite(card.change_pct) ? [' · 주가 ', signed(card.change_pct, 2), '%'] : []),
-    ...(card.volume_date ? [el('small', '', `${card.volume_date.slice(5)} 마감`)] : []),
+    ...(card.volume_date && card.volume_date !== volumeDate ? [el('small', '', `${card.volume_date.slice(5)} 마감`)] : []),
   ]);
-  add('리포트', signals.report, reportContent(card.report));
-  add('뉴스', signals.news, [
+  add('리포트', reportContent(card.report));
+  add('뉴스', [
     ...newsContent(news),
-    ...(Number.isFinite(card.news_count) ? [el('small', '', `최근 7일 네이버 언급 ${card.news_count}건${card.news_capped ? ' 이상' : ''}`)] : []),
+    ...(Number.isFinite(card.news_count) ? [el('small', '', `네이버 언급 ${card.news_count}건${card.news_capped ? ' 이상' : ''}`)] : []),
   ]);
   if (news?.caution) {
-    add('주의 기사', false, [articleLink(news.caution), ...(news.caution_count > 1 ? [` 외 ${news.caution_count - 1}건`] : [])], 'caution');
+    add('주의 기사', [articleLink(news.caution), ...(news.caution_count > 1 ? [` 외 ${news.caution_count - 1}건`] : [])], 'caution');
   }
   const count = Object.values(signals).filter(v => v === true).length;
   return el('article', 'highlight-card', el('h4', '', stockLink(card), el('span', 'signal-count', sell ? '순매도 · 거래량 급등' : `신호 ${count}/4`)), list);
@@ -181,7 +184,7 @@ function render() {
   note.hidden = !joint && !rows.some(row => row.flow_confirmed) && !excluded && !compared;
   updateJointCount(groups);
   document.getElementById('flow-group').colSpan = joint ? 2 : 1;
-  document.getElementById('amount-label').textContent = joint || currentInvestor === 'foreign' ? '외국인' : '기관';
+  document.getElementById('amount-label').textContent = joint || currentInvestor === 'foreign' ? '외국인' : '기관 (연기금)';
   document.getElementById('institution-label').hidden = !joint;
   if (rows.some(row => !Number.isFinite(row.net_amount_eok))) {
     chart?.destroy();
@@ -263,6 +266,9 @@ function renderTable(rows, joint) {
       <td>${newsCell(r.google_news_count, r.google_news_trend, max, r.google_news_capped)}</td>
     `;
     tr.children[1].prepend(stockLink(r));
+    if (currentInvestor !== 'foreign' && Number.isFinite(r.pension_eok)) {
+      tr.children[joint ? 3 : 2].append(el('small', '', '(연기금 ', signed(r.pension_eok, 2), ')'));
+    }
     tbody.appendChild(tr);
   });
 }

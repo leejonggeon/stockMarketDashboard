@@ -1,9 +1,10 @@
 """관심 종목 대시보드 데이터를 생성하는 메인 엔트리포인트.
 
 실행 순서:
-  1. 시가총액 상위 종목 유니버스 산출
-  2. 종목별 외국인+기관 순매수(KIS) + 최근 뉴스 언급량(네이버) 수집
-  3. 1일/1주/1개월 기준 관심도 점수 산출
+    1. KIS 장중 가집계에서 시장별 외국인·기관 순매수·순매도 상위 30개 조회
+  2. 추출된 종목별로 뉴스 언급량(건수)+최근 추이를 네이버 뉴스 API로 수집
+     (점수로 합산하지 않고 별도 항목으로 그대로 표시)
+  3. 동시 순매수 종목에서 체크할 종목 카드를 규칙으로 선정
   4. docs/data.json 에 기록 (GitHub Pages가 그대로 서빙)
 
 사용 예:
@@ -11,57 +12,110 @@
 """
 import json
 import sys
-from datetime import date
+from datetime import date, datetime, time
 from pathlib import Path
 
-from src.collectors.investor_flow import FLOW_COLUMNS, load_investor_flow
-from src.collectors.news import count_recent_news
-from src.config import FLOW_LOOKBACK_CALENDAR_DAYS, PERIODS, TOP_N, UNIVERSE_SIZE
-from src.scoring import compute_attention_scores
-from src.universe import get_universe
+from src.collectors.investor_flow import (
+    fetch_daily_volumes, fetch_flow_ranking, fetch_investor_days, fetch_opinions,
+)
+from src.collectors.news import (
+    fetch_google_dates, fetch_news_articles, is_capped, summarize_dates, trend_window_start,
+)
+from src.config import FLOW_RANK_GROUPS, NEWS_GOOGLE_MAX_RESULTS, NEWS_NAVER_MAX_RESULTS
+from src.highlights import build_highlights
+from src.scoring import attach_news_signal
+from src.volume import KST, closed_bar_cutoff, volume_signal
 
 DOCS_DIR = Path(__file__).resolve().parent.parent / 'docs'
 
 
-def _collect_row(code: str, name: str, end: str) -> dict | None:
-    flow = load_investor_flow(code, end, FLOW_LOOKBACK_CALENDAR_DAYS)
-    if flow.empty:
+def _flow_trade_date(now: datetime) -> str | None:
+    """가집계가 속한 거래일. 개장 후 첫 집계 전이거나 확인할 수 없으면 None."""
+    try:
+        bars = fetch_daily_volumes('005930', now.date())
+    except Exception as exc:
+        print(f'[경고] 수급 거래일 확인 실패: {type(exc).__name__}', file=sys.stderr)
         return None
-    net_buy_total = flow[FLOW_COLUMNS].sum(axis=1)  # 외국인+기관 합산 순매수 수량
+    days = [r['stck_bsop_date'] for r in bars if str(r.get('acml_vol', '')).strip().strip('0')]
+    if not days:
+        return None
+    latest = datetime.strptime(max(days), '%Y%m%d').date()
+    if latest == now.date() and now.time() < time(10, 10):
+        return None
+    return latest.isoformat()
 
-    row = {'code': code, 'name': name}
-    for label, trading_days in PERIODS.items():
-        row[f'net_buy_{label}'] = float(net_buy_total.tail(trading_days).sum())
 
-    news_counts = count_recent_news(name, end, PERIODS)
-    for label, count in news_counts.items():
-        row[f'news_count_{label}'] = count
+def _collect_news_signal(name: str, end: str) -> tuple[dict, list[dict] | None]:
+    signal = {}
+    articles = None
+    since = trend_window_start(end)
 
-    return row
+    def naver_dates(query: str) -> list:
+        nonlocal articles
+        articles = fetch_news_articles(query, since=since)
+        return [article['stamp'] for article in articles]
+
+    sources = [
+        ('news', naver_dates, NEWS_NAVER_MAX_RESULTS),
+        ('google_news', fetch_google_dates, NEWS_GOOGLE_MAX_RESULTS),
+    ]
+    for prefix, fetch, limit in sources:
+        try:
+            dates = fetch(name)
+            count, trend = summarize_dates(dates, end)
+            capped = is_capped(dates, end, limit)
+        except Exception as exc:
+            print(f'[경고] {name} {prefix} 조회 실패: {exc}', file=sys.stderr)
+            count, trend, capped = None, None, False
+        signal[f'{prefix}_count'] = count
+        signal[f'{prefix}_trend'] = trend
+        signal[f'{prefix}_capped'] = capped
+    return signal, articles
 
 
 def build(end: str | None = None) -> dict:
-    end = end or date.today().strftime('%Y-%m-%d')
-    universe = get_universe(UNIVERSE_SIZE)
-    print(f'유니버스 {len(universe)}종목 (기준일 {end})')
+    now = datetime.now(KST)
+    end = end or now.date().isoformat()
+    cutoff = closed_bar_cutoff(date.fromisoformat(end), now)
+    volumes = {}
 
-    rows = []
-    for i, r in enumerate(universe.itertuples(), start=1):
-        print(f'  [{i}/{len(universe)}] {r.Code} {r.Name}', end='\r', file=sys.stderr)
-        try:
-            row = _collect_row(r.Code, r.Name, end)
-        except Exception as exc:
-            print(f'\n  [경고] {r.Code} {r.Name} 수집 실패: {exc}', file=sys.stderr)
-            continue
-        if row is not None:
-            rows.append(row)
-    print(f'\n수집 완료: {len(rows)}/{len(universe)}종목')
+    markets = {}
+    for market, code in [('KOSPI', '0001'), ('KOSDAQ', '1001')]:
+        markets[market] = {}
+        for group, (investor, side) in FLOW_RANK_GROUPS.items():
+            rows = fetch_flow_ranking(investor, side, market_code=code).to_dict('records')
+            markets[market][group] = rows
+            print(f'{market} {group}: {len(rows)}종목', flush=True)
+    flow_time = datetime.now(KST)
+    flow_trade_date = _flow_trade_date(flow_time)
+    news_cache: dict[str, dict] = {}
+    articles: dict[str, list[dict] | None] = {}
+    for groups in markets.values():
+        for group, candidates in groups.items():
+            for row in candidates:
+                if row['code'] in news_cache:
+                    continue
+                news_cache[row['code']], articles[row['code']] = _collect_news_signal(row['name'], end)
+                try:
+                    volumes[row['code']] = volume_signal(fetch_daily_volumes(row['code'], cutoff), cutoff)
+                except Exception as exc:
+                    print(f"[경고] {row['code']} 거래량 조회 실패: {exc}", file=sys.stderr)
+            groups[group] = attach_news_signal(candidates, news_cache)
 
-    periods_result = compute_attention_scores(rows, PERIODS)
-    for label in periods_result:
-        periods_result[label] = periods_result[label][:TOP_N]
+    end_day = date.fromisoformat(end)
+    try:
+        highlights = build_highlights(
+            markets, volumes, articles, end_day, flow_trade_date,
+            lambda code: fetch_investor_days(code, max_attempts=2),
+            lambda code: fetch_opinions(code, end_day, max_attempts=2),
+        )
+    except Exception as exc:
+        print(f'[경고] 체크할 종목 선정 실패: {exc!r}', file=sys.stderr)
+        highlights = None
 
-    return {'generated_at': end, 'periods': periods_result}
+    return {'generated_at': end, 'flow_fetched_at': flow_time.strftime('%Y-%m-%d %H:%M'),
+            'flow_trade_date': flow_trade_date, 'highlights': highlights,
+            'markets': markets, 'volumes': volumes}
 
 
 def main() -> None:
@@ -75,3 +129,4 @@ def main() -> None:
 
 if __name__ == '__main__':
     main()
+

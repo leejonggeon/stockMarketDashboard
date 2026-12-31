@@ -1,22 +1,171 @@
 let dashboardData = null;
 let chart = null;
-let currentPeriod = '1d';
+let currentMarket = 'KOSPI';
+let currentInvestor = 'foreign';
+let currentSide = 'buy';
+let volumeDate;
+const chartPanel = document.getElementById('chart-panel');
 
 async function loadData() {
   const res = await fetch('./data.json', { cache: 'no-store' });
   dashboardData = await res.json();
-  document.getElementById('generated-at').textContent =
-    `기준일: ${dashboardData.generated_at}`;
+  if (!res.ok || !dashboardData?.markets?.KOSPI || !dashboardData?.markets?.KOSDAQ) throw new Error('시장별 자료 없음');
+  volumeDate = Object.values(dashboardData.volumes || {}).map(v => v?.days?.at(-1)).filter(Boolean).sort().at(-1);
+  document.getElementById('flow-basis').textContent =
+    `수급 기준: KIS 장중 가집계 · ${dashboardData.flow_fetched_at ? dashboardData.flow_fetched_at + ' 조회' : '조회 시각 정보 없음'}`;
+  document.getElementById('volume-basis').textContent =
+    `거래량 기준: ${volumeDate ? volumeDate + ' 마감' : '자료 없음'} · 갱신일 ${dashboardData.generated_at}`;
   render();
+  renderHighlights();
+}
+
+function jointRows(groups, side) {
+  const sign = side === 'sell' ? -1 : 1;
+  const byCode = new Map();
+  for (const investor of ['foreign', 'institution']) {
+    for (const row of groups[`${investor}_net_${side}`] || []) {
+      const amounts = [row.foreign_eok, row.institution_eok];
+      if (amounts.every(v => Number.isFinite(v) && sign * v > 0)) {
+        byCode.set(row.code, {...row, net_amount_eok: sign * Math.min(...amounts.map(Math.abs))});
+      }
+    }
+  }
+  return [...byCode.values()].sort((a, b) => sign * (b.net_amount_eok - a.net_amount_eok) || a.code.localeCompare(b.code)).slice(0, 30);
+}
+
+function updateJointCount(groups) {
+  const count = document.createElement('span');
+  count.className = 'tab-count';
+  count.textContent = jointRows(groups, currentSide).length;
+  document.querySelector('#investors [data-investor="joint"]').replaceChildren('동시 ', count);
+}
+
+function el(tag, className, ...children) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  node.append(...children);
+  return node;
+}
+
+function articleLink(article) {
+  const label = `${article.title} (${article.date.slice(5)})`;
+  if (!/^https?:\/\//i.test(article.link)) return label;
+  const link = el('a', '', label);
+  link.href = article.link;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+
+function signed(value, digits) {
+  const text = value.toLocaleString('ko-KR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  return el('span', value > 0 ? 'up' : value < 0 ? 'down' : '', `${value > 0 ? '+' : ''}${text}`);
+}
+
+function reportContent(report) {
+  if (!report) return ['조회 실패'];
+  if (!report.total) return ['최근 180일 리포트 없음'];
+  if (!report.recent) return ['최근 30일 리포트 없음'];
+  const parts = [`목표가 상향 ${report.up}곳 · 하향 ${report.down}곳`];
+  if (report.suspect) parts.push(` · 급변 ${report.suspect}곳 확인 필요`);
+  const up = report.latest_up;
+  if (up) parts.push(el('small', '', `${up.broker} ${up.old.toLocaleString('ko-KR')}→${up.new.toLocaleString('ko-KR')}원 (${up.date.slice(5)})`));
+  return parts;
+}
+
+function newsContent(news) {
+  if (!news) return ['조회 실패'];
+  const parts = news.positive
+    ? [articleLink(news.positive), ...(news.positive_count > 1 ? [` 외 ${news.positive_count - 1}건`] : [])]
+    : ['최근 3일 호재성 기사 후보 없음'];
+  if (news.truncated) parts.push(el('small', '', '기사가 많아 3일 전체를 확인하지 못했습니다'));
+  return parts;
+}
+
+function highlightCard(card) {
+  const list = el('dl', '');
+  const add = (label, hit, content, className = '') => {
+    const term = el('dt', '', label);
+    if (hit) term.append(el('span', 'hit', '해당'));
+    list.append(el('div', className, term, el('dd', '', ...content)));
+  };
+  const { signals, news } = card;
+  add('수급', signals.flow, [
+    '외국인 ', signed(card.foreign_eok, 1), ' · 기관 ', signed(card.institution_eok, 1), '억원',
+    el('small', '', card.flow_confirmed ? '금액은 일별 집계, 상위 30 여부는 장중 가집계 기준' : '장중 추정'),
+  ]);
+  add('거래량', signals.volume, [
+    Number.isFinite(card.volume_ratio) ? `5일 평균의 ${volumeRatio(card.volume_ratio)}` : '비교 불가',
+    ...(Number.isFinite(card.change_pct) ? [' · 주가 ', signed(card.change_pct, 2), '%'] : []),
+    ...(card.volume_date ? [el('small', '', `${card.volume_date.slice(5)} 마감`)] : []),
+  ]);
+  add('리포트', signals.report, reportContent(card.report));
+  add('뉴스', signals.news, newsContent(news));
+  if (news?.caution) {
+    add('주의 기사', false, [articleLink(news.caution), ...(news.caution_count > 1 ? [` 외 ${news.caution_count - 1}건`] : [])], 'caution');
+  }
+  const count = Object.values(signals).filter(v => v === true).length;
+  return el('article', 'highlight-card', el('h3', '', card.name, el('span', 'signal-count', `신호 ${count}/4`)), list);
+}
+
+function renderHighlights() {
+  const section = document.getElementById('highlights');
+  const data = dashboardData.highlights?.[currentMarket];
+  section.hidden = !data;
+  if (!data) return;
+  const parts = [`수급 거래일 ${dashboardData.flow_trade_date || '미확인'}`, `장중 가집계 동시 순매수 ${data.pool}종목 중 조건 충족 ${data.qualified}종목`];
+  if (data.qualified > data.cards.length) parts.push(`상위 ${data.cards.length}개 표시`);
+  if (data.reversed) parts.push(`일별 집계에서 동시 순매수가 아닌 ${data.reversed}종목 제외`);
+  document.getElementById('highlights-summary').textContent = parts.join(' · ');
+  document.getElementById('highlight-cards').replaceChildren(...(data.cards.length
+    ? data.cards.map(highlightCard)
+    : [el('p', '', '신호가 2개 이상 겹친 종목이 없습니다.')]));
+  setHighlightsExpanded(false);
+}
+
+function setHighlightsExpanded(expanded) {
+  const more = document.getElementById('highlights-more');
+  const rest = document.querySelectorAll('.highlight-card').length - 3;
+  document.getElementById('highlights').classList.toggle('expanded', expanded);
+  more.hidden = rest <= 0;
+  more.setAttribute('aria-expanded', String(expanded));
+  more.textContent = expanded ? '접기' : `${rest}개 더 보기`;
 }
 
 function render() {
-  const rows = (dashboardData.periods[currentPeriod] || []);
-  renderChart(rows);
-  renderTable(rows);
+  if (!dashboardData?.markets?.[currentMarket]) return;
+  const joint = currentInvestor === 'joint';
+  const sell = currentSide === 'sell';
+  const direction = sell ? '순매도' : '순매수';
+  const groups = dashboardData.markets[currentMarket];
+  const rows = joint ? jointRows(groups, currentSide) : groups[`${currentInvestor}_net_${currentSide}`] || [];
+  document.getElementById('scope').hidden = false;
+  document.getElementById('scope').textContent = `${currentMarket === 'KOSPI' ? '코스피' : '코스닥'} · ` + (joint
+    ? `동시 ${direction} ${rows.length}종목`
+    : `${currentInvestor === 'foreign' ? '외국인' : '기관'} ${direction} 금액 상위 ${rows.length}종목`);
+  const note = document.getElementById('scope-note');
+  note.hidden = !joint;
+  note.textContent = joint
+    ? `외국인 또는 기관 ${direction} 상위 30개 목록에 포함된 종목 중, 두 투자자 금액이 모두 ${direction} 방향인 종목만 보여 주므로 30종목보다 적을 수 있습니다. 순위는 두 금액 중 작은 쪽의 절댓값 순입니다.`
+    : '';
+  updateJointCount(groups);
+  document.getElementById('flow-group').colSpan = joint ? 2 : 1;
+  document.getElementById('amount-label').textContent = joint || currentInvestor === 'foreign' ? '외국인' : '기관';
+  document.getElementById('institution-label').hidden = !joint;
+  if (rows.some(row => !Number.isFinite(row.net_amount_eok))) {
+    chart?.destroy();
+    document.querySelector('#table tbody').innerHTML = `<tr><td colspan="${joint ? 8 : 7}">거래금액 기준 데이터 갱신 대기 중</td></tr>`;
+    return;
+  }
+  updateChart = () => renderChart(rows, joint);
+  if (chartPanel.open) updateChart();
+  renderTable(rows, joint);
+  if (!rows.length) {
+    document.querySelector('#table tbody').innerHTML = `<tr><td colspan="${joint ? 8 : 7}">${joint ? `외국인·기관 상위 30개 목록 기준으로 동시 ${direction} 종목이 없습니다.` : '선택한 시장의 목록에 해당 종목이 없습니다.'}</td></tr>`;
+  }
 }
 
-function renderChart(rows) {
+function renderChart(rows, joint) {
   const ctx = document.getElementById('chart').getContext('2d');
   const top = rows.slice(0, 10);
   if (chart) chart.destroy();
@@ -24,9 +173,12 @@ function renderChart(rows) {
     type: 'bar',
     data: {
       labels: top.map(r => r.name),
-      datasets: [{
-        label: '관심도 점수',
-        data: top.map(r => r.score),
+      datasets: joint ? [
+        { label: '외국인(억원)', data: top.map(r => r.foreign_eok), backgroundColor: '#4f8cff' },
+        { label: '기관(억원)', data: top.map(r => r.institution_eok), backgroundColor: '#36bea1' },
+      ] : [{
+        label: '순거래대금(억원)',
+        data: top.map(r => r.net_amount_eok),
         backgroundColor: '#4f8cff',
         borderRadius: 4,
       }],
@@ -34,39 +186,74 @@ function renderChart(rows) {
     options: {
       indexAxis: 'y',
       responsive: true,
-      plugins: { legend: { display: false } },
+      plugins: { legend: { display: joint } },
       scales: {
-        x: { ticks: { color: '#8a93a3' }, grid: { color: '#2a3240' }, min: 0, max: 1 },
+        x: { title: { display: true, text: '순거래대금(억원)' }, ticks: { color: '#8a93a3' }, grid: { color: '#2a3240' } },
         y: { ticks: { color: '#e6e9ef' }, grid: { display: false } },
       },
     },
   });
 }
 
-function renderTable(rows) {
+function newsCell(count, trend, max, capped) {
+  if (count == null || !trend?.length) return '조회 불가';
+  const bars = trend.map(v => {
+    const pct = Math.round((v / max) * 100);
+    return `<span class="spark-bar" style="height:${pct}%" title="${v}건"></span>`;
+  }).join('');
+  const total = trend.reduce((sum, daily) => sum + daily, 0);
+  const label = capped ? `<span title="API 조회 상한에 도달해 실제 건수는 더 많을 수 있습니다">${total}건 이상</span>` : `${total}건`;
+  return `${label}<br><span class="sparkline" role="img" aria-label="최근 7일: ${trend.join(', ')}건${capped ? ' 이상' : ''}">${bars}</span>`;
+}
+
+function volumeRatio(value) {
+  if (!Number.isFinite(value)) return '비교 불가';
+  const marker = value >= 1.5 ? '▲ ' : value <= 0.67 ? '▼ ' : '';
+  return `${marker}${value.toFixed(2)}배`;
+}
+
+function renderTable(rows, joint) {
   const tbody = document.querySelector('#table tbody');
   tbody.innerHTML = '';
   rows.forEach((r, i) => {
     const tr = document.createElement('tr');
-    const netBuyClass = r.net_buy >= 0 ? 'positive' : 'negative';
+    const amountClass = r.net_amount_eok >= 0 ? 'positive' : 'negative';
+    const volume = dashboardData.volumes?.[r.code];
+    const last = volume?.days?.at(-1);
+    const max = Math.max(1, ...(r.news_trend || []), ...(r.google_news_trend || []));
     tr.innerHTML = `
       <td>${i + 1}</td>
       <td>${r.name}</td>
-      <td>${r.score.toFixed(3)}</td>
-      <td>${r.news_count}</td>
-      <td class="${netBuyClass}">${Math.round(r.net_buy).toLocaleString()}</td>
+      ${(joint ? [r.foreign_eok, r.institution_eok] : [r.net_amount_eok]).map(v => `<td class="${amountClass}">${v.toLocaleString('ko-KR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>`).join('')}
+      <td>${volumeRatio(volume?.daily)}${last && last !== volumeDate ? `<small>${last} 마감</small>` : ''}</td>
+      <td>${volumeRatio(volume?.weekly)}</td>
+      <td>${newsCell(r.news_count, r.news_trend, max, r.news_capped)}</td>
+      <td>${newsCell(r.google_news_count, r.google_news_trend, max, r.google_news_capped)}</td>
     `;
     tbody.appendChild(tr);
   });
 }
 
-document.getElementById('tabs').addEventListener('click', (e) => {
-  const btn = e.target.closest('.tab');
-  if (!btn) return;
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  btn.classList.add('active');
-  currentPeriod = btn.dataset.period;
-  render();
-});
+function bindSegmented(id, key, apply) {
+  document.getElementById(id).addEventListener('click', e => {
+    const btn = e.target.closest(`[data-${key}]`);
+    if (!btn) return;
+    apply(btn.dataset[key]);
+    for (const item of document.querySelectorAll(`#${id} button`)) {
+      item.classList.toggle('active', item === btn);
+      item.setAttribute('aria-pressed', String(item === btn));
+    }
+    render();
+  });
+}
 
-loadData();
+let updateChart;
+chartPanel.addEventListener('toggle', () => { if (chartPanel.open) updateChart?.(); });
+document.getElementById('highlights-more').addEventListener('click', e => {
+  setHighlightsExpanded(e.currentTarget.getAttribute('aria-expanded') !== 'true');
+});
+bindSegmented('markets', 'market', value => { currentMarket = value; if (dashboardData?.markets) renderHighlights(); });
+bindSegmented('investors', 'investor', value => { currentInvestor = value; });
+bindSegmented('sides', 'side', value => { currentSide = value; });
+loadData().catch(() => { document.getElementById('generated-at').textContent = '시장별 데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.'; });
+

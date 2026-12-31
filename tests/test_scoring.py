@@ -1,22 +1,25 @@
-import pandas as pd
-
-from src.scoring import compute_attention_scores
+from src.scoring import attach_news_signal
 
 
-def test_compute_attention_scores_ranks_higher_values_first():
-    rows = [
-        {'code': 'A', 'name': '종목A', 'news_count_1d': 10, 'net_buy_1d': 1000},
-        {'code': 'B', 'name': '종목B', 'news_count_1d': 1, 'net_buy_1d': -500},
-        {'code': 'C', 'name': '종목C', 'news_count_1d': 5, 'net_buy_1d': 200},
+def test_attach_news_signal_merges_by_code():
+    candidates = [
+        {'code': 'A', 'name': '종목A', 'net_qty': 1000},
+        {'code': 'B', 'name': '종목B', 'net_qty': 500},
     ]
-    result = compute_attention_scores(rows, {'1d': 1})
+    news_by_code = {'A': {'news_count': 10, 'news_trend': [0, 1, 2]}}
 
-    scores = result['1d']
-    assert [r['code'] for r in scores] == ['A', 'C', 'B']
-    assert scores[0]['score'] > scores[-1]['score']
+    result = attach_news_signal(candidates, news_by_code)
+
+    assert result[0]['news_count'] == 10
+    assert result[0]['news_trend'] == [0, 1, 2]
+    assert result[0]['net_qty'] == 1000
 
 
-def test_compute_attention_scores_handles_single_stock():
-    rows = [{'code': 'A', 'name': '종목A', 'news_count_1d': 3, 'net_buy_1d': 100}]
-    result = compute_attention_scores(rows, {'1d': 1})
-    assert result['1d'][0]['score'] == 0.5
+def test_attach_news_signal_defaults_when_missing():
+    candidates = [{'code': 'A', 'name': '종목A', 'net_qty': 1000}]
+
+    result = attach_news_signal(candidates, {})
+
+    assert result[0]['news_count'] == 0
+    assert result[0]['news_trend'] == []
+

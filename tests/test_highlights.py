@@ -1,0 +1,112 @@
+from datetime import date
+
+import pandas as pd
+import pytest
+
+from src.highlights import build_highlights, classify_title, summarize_day, summarize_news, summarize_reports
+
+END = date(2026, 12, 31)
+
+
+@pytest.mark.parametrize(('name', 'title', 'expected'), [
+    ('삼성바이오로직스', '삼성바이오로직스, 1803억 규모 수주', 'positive'),
+    ('셀트리온', '셀트리온, 일본서 품목허가 획득', 'positive'),
+    ('카카오', '카카오 "결제·계약 땐 사람 승인 받는다"', None),
+    ('카카오', '카카오게임즈, 사상 최대 실적', None),
+    ('에코프로', '에코프로비엠, 공급계약 체결', None),
+    ('LIG디펜스앤에어로스페이스', '센서뷰, LIG디펜스앤에어로스페이스와 10억원 규모 공급계약', None),
+    ('HMM', 'HMM 수주잔고 감소', None),
+    ('SK이노베이션', '에코프로비엠, SK이노베이션 양극재 공급계약 10조원→1조5850억원 정정', 'caution'),
+    ('에코프로비엠', '에코프로비엠, SK이노베이션 양극재 공급계약 10조원→1조5850억원 정정', 'caution'),
+    ('에코프로비엠', '에코프로비엠, SK이노 양극재 공급계약 10.1조→1.5조', 'caution'),
+    ('삼성바이오로직스', '[데스크칼럼] 삼성바이오로직스, 비 온 뒤 더 단단해지길', None),
+    ('삼성바이오로직스', "삼성바이오로직스, 파업 리스크 해소…'수주 족쇄' 풀었다", None),
+    ('LG화학', 'KB증권 "LG화학, 업황 회복 기대…지주사 할인 축소"', None),
+    ('에코프로', '에코프로, 내년 흑자경영 주력...전고체·반도체로 사업 확장', None),
+    ('종목', '종목, 3분기 흑자전환', 'positive'),
+    ('종목', '종목, 100억 수주 불발', 'caution'),
+    ('종목', '종목, 역대 최대 손실', None),
+    ('종목', '종목, 100억 공급계약 해지', 'caution'),
+    ('종목', '삼성증권 "종목, 목표가 5만→6만원 상향"', 'positive'),
+])
+def test_classify_title(name, title, expected):
+    assert classify_title(name, title) == expected
+
+
+def _opinion(day, broker, target):
+    return {'stck_bsop_date': day, 'mbcr_name': broker, 'hts_goal_prc': str(target)}
+
+
+def test_reports_count_last_change_per_broker_and_skip_outliers():
+    report = summarize_reports([
+        _opinion('20261001', '삼성', 235000), _opinion('20261210', '삼성', 250000), _opinion('20261220', '삼성', 250000),
+        _opinion('20261001', '신영', 400000), _opinion('20261215', '신영', 380000),
+        _opinion('20261001', '미래에셋', 16000), _opinion('20261216', '미래에셋', 170000),
+        _opinion('20260801', '키움', 100), _opinion('20260901', '키움', 120),
+        _opinion('20261217', '한국투자', 0),
+    ], END)
+    assert (report['up'], report['down'], report['suspect']) == (1, 1, 1)
+    assert report['latest_up'] == {'broker': '삼성', 'date': '2026-12-10', 'old': 235000, 'new': 250000}
+    assert summarize_reports([], END)['total'] == 0
+    assert summarize_reports(None, END) is None
+
+
+def test_news_window_and_truncation():
+    def article(stamp, title='종목, 100억 수주'):
+        return {'stamp': pd.Timestamp(stamp), 'title': title, 'link': 'https://example.com'}
+    news = summarize_news('종목', [article('2026-12-28 23:59'), article('2026-12-29'), article('2026-12-31 09:00')], END)
+    assert news['positive_count'] == 2 and news['positive']['date'] == '2026-12-31'
+    assert not news['truncated']
+    assert summarize_news('종목', [article('2026-12-30')], END, capped=True)['truncated']
+    assert summarize_news('종목', None, END) is None
+
+
+def _day(foreign, institution, sign='5', diff='-500'):
+    return [{'stck_bsop_date': '20261230', 'stck_clpr': '9500', 'prdy_vrss': diff, 'prdy_vrss_sign': sign,
+             'frgn_ntby_tr_pbmn': foreign, 'orgn_ntby_tr_pbmn': institution}]
+
+
+def test_day_uses_sign_and_treats_blank_as_unknown():
+    assert summarize_day(_day('100', '200'), '2026-12-30') == {
+        'foreign_eok': 1, 'institution_eok': 2, 'change_pct': -5}
+    assert summarize_day(_day('', ''), '2026-12-30')['foreign_eok'] is None
+    assert summarize_day(_day('1', '1'), None) is None
+
+
+def _markets(codes):
+    rows = [{'code': c, 'name': c, 'foreign_eok': 10.0, 'institution_eok': 5.0} for c in codes]
+    return {'KOSPI': {'foreign_net_buy': rows, 'institution_net_buy': rows}}
+
+
+def _run(codes, fetch_days, fetch_opinions=lambda code: []):
+    volumes = {c: {'daily': 2.0, 'days': ['2026-12-30']} for c in codes}
+    return build_highlights(_markets(codes), volumes, {c: [] for c in codes}, END, '2026-12-30',
+                            fetch_days, fetch_opinions)['KOSPI']
+
+
+def test_reversed_daily_flow_is_excluded():
+    result = _run(['A', 'B'], lambda code: _day('-3618', '49140') if code == 'A' else _day('300', '200'))
+    assert [c['code'] for c in result['cards']] == ['B']
+    assert result['reversed'] == 1
+    assert result['cards'][0]['flow_confirmed'] and result['cards'][0]['foreign_eok'] == 3
+
+
+def test_uncounted_day_and_malformed_rows_do_not_drop_cards():
+    result = _run(['A'], lambda code: [{}] + _day('0', '0'), lambda code: [{'hts_goal_prc': '100'}])
+    assert len(result['cards']) == 1
+    assert not result['cards'][0]['flow_confirmed']
+    assert result['cards'][0]['report']['total'] == 0
+
+
+def test_lookup_failures_stay_unknown_and_stop_after_three():
+    calls = []
+
+    def broken(code):
+        calls.append(code)
+        raise RuntimeError('down')
+
+    result = _run(list('ABCDEFGH'), broken, broken)
+    assert len(calls) == 6
+    assert result['qualified'] == 8 and len(result['cards']) == 6
+    assert result['cards'][0]['signals']['report'] is None
+    assert not result['cards'][0]['flow_confirmed']

@@ -4,39 +4,77 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>시장 관심 종목 대시보드</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=cards1">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <header>
     <h1>📈 시장 관심 종목 대시보드</h1>
-    <p id="generated-at" class="subtitle">로딩 중...</p>
+    <p id="generated-at" class="subtitle"><span id="flow-basis">로딩 중...</span><span id="volume-basis"></span></p>
   </header>
 
-  <nav class="tabs" id="tabs">
-    <button class="tab active" data-period="1d">1일</button>
-    <button class="tab" data-period="1w">1주</button>
-    <button class="tab" data-period="1m">1개월</button>
-  </nav>
+  <div class="toolbar">
+    <div class="segmented" id="markets" role="group" aria-label="시장">
+      <button class="seg active" data-market="KOSPI" aria-pressed="true">코스피</button>
+      <button class="seg" data-market="KOSDAQ" aria-pressed="false">코스닥</button>
+    </div>
+  </div>
+
+  <section id="highlights" aria-labelledby="highlights-title" hidden>
+    <h2 id="highlights-title">체크할 종목</h2>
+    <p id="highlights-summary"></p>
+    <div id="highlight-cards"></div>
+    <button id="highlights-more" type="button" aria-controls="highlight-cards" aria-expanded="false"></button>
+    <details>
+      <summary>선정 기준과 유의점</summary>
+      <ul>
+        <li>대상: 외국인 또는 기관 순매수 금액 상위 30개 목록에 있고, 두 투자자가 모두 순매수인 종목입니다. 그 밖의 종목은 호재나 거래량 급증이 있어도 나오지 않습니다.</li>
+        <li>신호 4개 중 2개 이상 해당하면 표시합니다. ① 외국인·기관 순매수 금액 상위 30 동시 진입 ② 거래량이 직전 5거래일 평균의 1.5배 이상 ③ 최근 30일 목표가를 올린 증권사가 내린 증권사보다 많음 ④ 최근 3일 호재성 기사 후보 있음</li>
+        <li>해당 신호 수, 그다음 외국인·기관 금액 중 작은 쪽이 큰 순서로 시장별 최대 6개입니다. 거래량 감소는 표시만 하고 선정에는 쓰지 않습니다.</li>
+        <li>카드의 수급 금액은 해당 거래일의 일별 집계가 있으면 그 값을 쓰므로, 아래 표의 장중 가집계 금액과 다를 수 있습니다.</li>
+        <li>기사는 제목의 단어로만 고르므로 실제 내용과 다를 수 있습니다. 원문을 확인하세요.</li>
+        <li>수급, 거래량, 리포트, 뉴스는 기준 시점이 서로 다릅니다. 규칙에 따른 확인 목록이며 투자 권유가 아닙니다.</li>
+      </ul>
+    </details>
+  </section>
+
+  <div class="toolbar">
+    <div class="segmented" id="investors" role="group" aria-label="투자자">
+      <button class="seg active" data-investor="foreign" aria-pressed="true">외국인</button>
+      <button class="seg" data-investor="institution" aria-pressed="false">기관</button>
+      <button class="seg" data-investor="joint" aria-pressed="false">동시</button>
+    </div>
+    <div class="segmented" id="sides" role="group" aria-label="매매 방향">
+      <button class="seg active" data-side="buy" aria-pressed="true">순매수</button>
+      <button class="seg" data-side="sell" aria-pressed="false">순매도</button>
+    </div>
+  </div>
 
   <main>
-    <section class="chart-section">
-      <canvas id="chart"></canvas>
-    </section>
+    <p id="scope" hidden></p>
+    <p id="scope-note" hidden></p>
     <section class="table-section">
       <table id="table">
         <thead>
-          <tr><th>순위</th><th>종목</th><th>관심도</th><th>뉴스 건수</th><th>외국인+기관 순매수(주)</th></tr>
+          <tr class="groups"><th scope="col" rowspan="2">순위</th><th scope="col" rowspan="2">종목</th><th id="flow-group" colspan="2">순거래대금 · 억원 · 장중 가집계</th><th colspan="2">거래량 추이 · 마감 기준</th><th colspan="2">뉴스 언급 · 7일 합계 / 일별 추이</th></tr>
+          <tr><th scope="col" id="amount-label">외국인</th><th scope="col" id="institution-label">기관</th><th scope="col" title="마감일 거래량 ÷ 직전 5거래일 평균 거래량">5일 평균 대비</th><th scope="col" title="최근 5거래일 평균 거래량 ÷ 그 이전 20거래일 평균 거래량">4주 평균 대비</th><th scope="col">네이버</th><th scope="col">구글</th></tr>
         </thead>
         <tbody></tbody>
       </table>
     </section>
+    <details id="chart-panel" class="chart-section">
+      <summary>상위 10종목 차트 보기</summary>
+      <div><canvas id="chart"></canvas></div>
+    </details>
   </main>
 
   <footer>
-    <p>수급: 한국투자증권 Open API · 뉴스: 네이버 뉴스 검색 API · 자동 갱신: GitHub Actions</p>
+    <p>거래량: 마감일 ÷ 직전 5거래일 평균 · 최근 5거래일 평균 ÷ 그 이전 20거래일 평균. ▲ 1.5배 이상, ▼ 0.67배 이하. 한국시간 18:30부터 당일 일봉을 반영합니다.</p>
+    <p>뉴스: 기준일을 포함한 최근 7일의 언급 건수 합계 · 막대: 같은 기간의 일별 건수(왼쪽부터 과거 → 기준일, 한국시간). 네이버와 구글은 각각 집계합니다.</p>
+    <p>수급: 한국투자증권 Open API의 장중 가집계로, 조회 시각까지의 누적이며 확정치가 아닙니다. 증권사 직원이 입력하는 집계라 외국인과 기관의 반영 시각이 다릅니다(외국인 09:30·11:20·13:20·14:30, 기관 10:00·11:20·13:20·14:30 전후 약 10분). 거래량 비율은 마감된 일봉 기준이라 수급과 기준 시점이 다를 수 있습니다.</p>
+    <p>뉴스: 네이버 뉴스 검색 API / 구글 뉴스 RSS · "이상"은 API 조회 상한에 닿아 실제는 더 많을 수 있다는 뜻입니다.</p>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=cards2"></script>
 </body>
 </html>

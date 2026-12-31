@@ -1,6 +1,6 @@
 # stock-market-dashboard
 
-외국인/기관 수급과 뉴스 언급량을 종합해 "오늘 시장에서 관심받는 종목"을 매일 아침/저녁
+외국인/기관 수급과 뉴스 언급량을 종합해 "오늘 시장에서 관심받는 종목"을 매일 밤 22:07(한국시간)에
 자동으로 뽑아 보여주는 정적 웹 대시보드입니다. GitHub Actions가 주기적으로 데이터를 수집해
 `docs/data.json`을 갱신하고, GitHub Pages가 `docs/`를 정적으로 서빙합니다.
 
@@ -11,7 +11,7 @@
 - `src/scoring.py`: 수급 + 뉴스 언급량을 1일/1주/1개월 기준으로 정규화해 "관심도 점수" 산출
 - `src/build_dashboard.py`: 위 과정을 실행해 `docs/data.json` 생성 (메인 엔트리포인트)
 - `docs/`: GitHub Pages로 서빙되는 정적 프론트엔드 (바닐라 JS + Chart.js CDN)
-- `.github/workflows/update.yml`: 매일 아침/저녁 스케줄 실행 + `docs/data.json` 자동 커밋
+- `.github/workflows/update.yml`: 매일 22:07(한국시간) 스케줄 실행 + `docs/data.json` 자동 커밋
 
 ## 로컬 실행
 ```powershell

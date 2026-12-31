@@ -51,14 +51,23 @@ function el(tag, className, ...children) {
   return node;
 }
 
-function articleLink(article) {
-  const label = `${article.title} (${article.date.slice(5)})`;
-  if (!/^https?:\/\//i.test(article.link)) return label;
-  const link = el('a', '', label);
-  link.href = article.link;
+function externalLink(className, label, href) {
+  const link = el('a', className, label);
+  link.href = href;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   return link;
+}
+
+function stockLink({ code, name }) {
+  const link = externalLink('stock-link', name, `https://stock.naver.com/domestic/stock/${encodeURIComponent(code)}/price`);
+  link.title = '네이버페이 증권에서 보기(새 탭)';
+  return link;
+}
+
+function articleLink(article) {
+  const label = `${article.title} (${article.date.slice(5)})`;
+  return /^https?:\/\//i.test(article.link) ? externalLink('', label, article.link) : label;
 }
 
 function signed(value, digits) {
@@ -120,7 +129,7 @@ function highlightCard(card) {
     add('주의 기사', false, [articleLink(news.caution), ...(news.caution_count > 1 ? [` 외 ${news.caution_count - 1}건`] : [])], 'caution');
   }
   const count = Object.values(signals).filter(v => v === true).length;
-  return el('article', 'highlight-card', el('h4', '', card.name, el('span', 'signal-count', sell ? '순매도 · 거래량 급등' : `신호 ${count}/4`)), list);
+  return el('article', 'highlight-card', el('h4', '', stockLink(card), el('span', 'signal-count', sell ? '순매도 · 거래량 급등' : `신호 ${count}/4`)), list);
 }
 
 function renderHighlights() {
@@ -246,13 +255,14 @@ function renderTable(rows, joint) {
     const max = Math.max(1, ...(r.news_trend || []), ...(r.google_news_trend || []));
     tr.innerHTML = `
       <td>${i + 1}</td>
-      <td>${r.name}${!joint && r.is_new ? '<span class="new-tag">신규</span>' : ''}${streak ? `<small class="streak">${streak}</small>` : ''}${r.flow_confirmed ? '' : '<small>수급 장중 추정</small>'}</td>
+      <td>${!joint && r.is_new ? '<span class="new-tag">신규</span>' : ''}${streak ? `<small class="streak">${streak}</small>` : ''}${r.flow_confirmed ? '' : '<small>수급 장중 추정</small>'}</td>
       ${(joint ? [r.foreign_eok, r.institution_eok] : [r.net_amount_eok]).map(v => `<td class="${amountClass}">${v.toLocaleString('ko-KR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>`).join('')}
       <td>${volumeRatio(volume?.daily)}${last && last !== volumeDate ? `<small>${last} 마감</small>` : ''}</td>
       <td>${volumeRatio(volume?.weekly)}</td>
       <td>${newsCell(r.news_count, r.news_trend, max, r.news_capped)}</td>
       <td>${newsCell(r.google_news_count, r.google_news_trend, max, r.google_news_capped)}</td>
     `;
+    tr.children[1].prepend(stockLink(r));
     tbody.appendChild(tr);
   });
 }

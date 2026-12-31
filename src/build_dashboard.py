@@ -7,6 +7,7 @@
      (점수로 합산하지 않고 별도 항목으로 그대로 표시)
   4. 동시 순매수·순매도 종목에서 체크할 종목 카드를 규칙으로 선정
   5. docs/data.json 에 기록 (GitHub Pages가 그대로 서빙)
+  6. 신규 진입 비교용으로 거래일별 Top 30 종목코드를 data/top30_history.jsonl 에 저장
 
 사용 예:
     python -m src.build_dashboard
@@ -26,6 +27,7 @@ from src.config import FLOW_RANK_GROUPS, NEWS_GOOGLE_MAX_RESULTS, NEWS_NAVER_MAX
 from src.daily_flow import apply_daily_flow
 from src.highlights import build_highlights, guarded
 from src.scoring import attach_news_signal
+from src.top30_history import load_history, mark_new_entries, record_lists
 from src.volume import KST, closed_bar_cutoff, volume_signal
 
 DOCS_DIR = Path(__file__).resolve().parent.parent / 'docs'
@@ -94,6 +96,7 @@ def build(end: str | None = None) -> dict:
     codes = dict.fromkeys(row['code'] for groups in markets.values() for rows in groups.values() for row in rows)
     days = {code: get_days(code) for code in codes}
     markets, flow_excluded = apply_daily_flow(markets, days, flow_trade_date)
+    top30_compared_date = mark_new_entries(markets, load_history(), flow_trade_date)
     news_cache: dict[str, dict] = {}
     articles: dict[str, list[dict] | None] = {}
     for groups in markets.values():
@@ -119,7 +122,8 @@ def build(end: str | None = None) -> dict:
         highlights = None
 
     return {'generated_at': end, 'flow_fetched_at': flow_time.strftime('%Y-%m-%d %H:%M'),
-            'flow_trade_date': flow_trade_date, 'flow_excluded': flow_excluded, 'highlights': highlights,
+            'flow_trade_date': flow_trade_date, 'flow_excluded': flow_excluded,
+            'top30_compared_date': top30_compared_date, 'highlights': highlights,
             'markets': markets, 'volumes': volumes}
 
 
@@ -129,6 +133,7 @@ def main() -> None:
     (DOCS_DIR / 'data.json').write_text(
         json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8',
     )
+    record_lists(data['markets'], data['flow_trade_date'])
     print(f'docs/data.json 갱신 완료 ({data["generated_at"]})')
 
 

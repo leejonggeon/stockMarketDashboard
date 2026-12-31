@@ -10,8 +10,9 @@
 - `src/collectors/news.py`: 네이버 뉴스 검색 API로 종목별 최근 뉴스 언급량 수집
 - `src/scoring.py`: 수급 + 뉴스 언급량을 1일/1주/1개월 기준으로 정규화해 "관심도 점수" 산출
 - `src/build_dashboard.py`: 위 과정을 실행해 `docs/data.json` 생성 (메인 엔트리포인트)
+- `data/top30_history.jsonl`: 신규 진입 비교용 거래일별 Top 30 종목코드 (거래일당 한 줄, 화면에서는 읽지 않음)
 - `docs/`: GitHub Pages로 서빙되는 정적 프론트엔드 (바닐라 JS + Chart.js CDN)
-- `.github/workflows/update.yml`: 매일 22:07(한국시간) 스케줄 실행 + `docs/data.json` 자동 커밋
+- `.github/workflows/update.yml`: 매일 22:07(한국시간) 스케줄 실행 + `docs/data.json`, `data/top30_history.jsonl` 자동 커밋
 
 ## 로컬 실행
 ```powershell

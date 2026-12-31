@@ -3,10 +3,8 @@ from datetime import date
 import pandas as pd
 import pytest
 
-from src.daily_flow import apply_daily_flow, summarize_day
-from src.highlights import (
-    build_highlights, classify_title, guarded, sort_by_interest, summarize_news, summarize_reports,
-)
+from src.daily_flow import apply_daily_flow, joint_streak, summarize_day
+from src.highlights import build_highlights, classify_title, guarded, summarize_news, summarize_reports
 
 END = date(2026, 12, 31)
 
@@ -76,6 +74,25 @@ def test_day_uses_sign_and_treats_blank_as_unknown():
     assert summarize_day(_day('1', '1'), None) is None
 
 
+def _history(*amounts, first=30):
+    return [{'stck_bsop_date': f'202612{first - i:02d}', 'frgn_ntby_tr_pbmn': str(f), 'orgn_ntby_tr_pbmn': str(o)}
+            for i, (f, o) in enumerate(amounts)]
+
+
+@pytest.mark.parametrize(('rows', 'expected'), [
+    (_history((1, 1), (2, 3), (1, -1), (1, 1)), (2, False)),
+    (_history((-1, -1), (-2, -3), (1, 1)), (2, False)),
+    (_history((1, -1), (1, 1)), (0, False)),
+    (_history((1, 1), (0, 1)), (1, False)),
+    (_history((-5, -5), (1, 1), (1, 1), first=31), (2, False)),
+    (_history((1, 1), (1, 1)), (2, False)),
+    (_history(*[(1, 1)] * 30), (30, True)),
+    (_history((1, 1), (1, 1))[::-1], (2, False)),
+])
+def test_joint_streak_counts_back_from_trade_date(rows, expected):
+    assert joint_streak(rows, '2026-12-30') == expected
+
+
 def _markets(codes):
     rows = [{'code': c, 'name': c, 'foreign_eok': 10.0, 'institution_eok': 5.0} for c in codes]
     return {'KOSPI': {'foreign_net_buy': [{**r, 'net_amount_eok': 10.0} for r in rows],
@@ -108,6 +125,7 @@ def test_reversed_daily_flow_is_excluded():
     assert [c['code'] for c in result['cards']] == ['B']
     assert result['pool'] == 1
     assert result['cards'][0]['flow_confirmed'] and result['cards'][0]['foreign_eok'] == 3
+    assert result['cards'][0]['joint_days'] == 1
 
 
 def test_cards_need_joint_flow_and_doubled_volume():
@@ -134,26 +152,19 @@ def test_other_signals_do_not_replace_doubled_volume():
         assert (result['pool'], result['qualified'], result['cards']) == (1, 0, [])
 
 
-def test_interest_order_weighs_four_metrics_equally():
-    def card(code, ratio, change, count, recent):
-        return {'code': code, 'volume_ratio': ratio, 'change_pct': change, 'news_count': count,
-                'report': None if recent is None else {'recent': recent}}
-    cards = [card('volume', 9.0, 1.0, 1, 0), card('rest', 2.0, -8.0, 50, 2), card('unknown', 3.0, None, None, None)]
-    assert [c['code'] for c in sort_by_interest(cards)] == ['rest', 'volume', 'unknown']
-
-
-def test_buy_and_sell_cards_share_limit_of_ten():
+def test_cards_order_by_volume_then_combined_amount_with_six_per_side():
     def rows(prefix, sign):
-        return [{'code': f'{prefix}{i}', 'name': f'{prefix}{i}', 'foreign_eok': sign, 'institution_eok': sign,
-                 'flow_confirmed': True} for i in range(7)]
-    buys, sells = rows('B', 5.0), rows('S', -5.0)
+        return [{'code': f'{prefix}{i}', 'name': f'{prefix}{i}', 'foreign_eok': sign * (i + 1), 'institution_eok': sign * 5.0,
+                 'flow_confirmed': True} for i in range(8)]
+    buys, sells = rows('B', 1), rows('S', -1)
     markets = {'KOSPI': {'foreign_net_buy': buys, 'institution_net_buy': buys,
                          'foreign_net_sell': sells, 'institution_net_sell': sells}}
-    volumes = {f'{p}{i}': {'daily': base + i} for p, base in (('B', 2.0), ('S', 2.5)) for i in range(7)}
+    ratios = [9.0, 2.0, 3.001, 3.004, 3.002, 2.5, 4.0, 2.1]
+    volumes = {f'{p}{i}': {'daily': ratio} for p in 'BS' for i, ratio in enumerate(ratios)}
     result = build_highlights(markets, volumes, {}, END, {}, lambda code: [])['KOSPI']
-    assert (result['qualified'], result['sell_qualified']) == (7, 7)
-    assert [c['code'] for c in result['cards']] == ['B6', 'B5', 'B4', 'B3', 'B2']
-    assert [c['code'] for c in result['sell_cards']] == ['S6', 'S5', 'S4', 'S3', 'S2']
+    assert (result['qualified'], result['sell_qualified']) == (8, 8)
+    assert [c['code'] for c in result['cards']] == ['B0', 'B6', 'B4', 'B3', 'B2', 'B5']
+    assert [c['code'] for c in result['sell_cards']] == ['S0', 'S6', 'S4', 'S3', 'S2', 'S5']
 
 
 def test_uncounted_day_and_malformed_rows_do_not_drop_cards():
@@ -172,6 +183,6 @@ def test_lookup_failures_stay_unknown_and_stop_after_three():
 
     result = _run(list('ABCDEFGH'), broken, broken)
     assert len(calls) == 6
-    assert result['qualified'] == 8 and len(result['cards']) == 8
+    assert result['qualified'] == 8 and len(result['cards']) == 6
     assert result['cards'][0]['signals']['report'] is None
     assert not result['cards'][0]['flow_confirmed']

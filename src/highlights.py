@@ -6,7 +6,7 @@ from datetime import date, timedelta
 from src.daily_flow import summarize_day, to_number
 
 MIN_SIGNALS = 2
-MAX_CARDS = 10
+MAX_CARDS = 6
 VOLUME_SURGE = 2
 REPORT_DAYS = 30
 NEWS_DAYS = 3
@@ -118,15 +118,9 @@ def guarded(label: str, fetch):
     return call
 
 
-def sort_by_interest(cards: list[dict]) -> list[dict]:
-    """거래량 비율, 등락폭, 뉴스 건수, 최근 리포트 유무의 순위를 같은 비중으로 더해 작은 순으로 정렬한다."""
-    metrics = {c['code']: (c['volume_ratio'], abs(c['change_pct'] or 0), c['news_count'] or 0,
-                           bool(c['report'] and c['report']['recent'])) for c in cards}
-
-    def rank_sum(code: str) -> int:
-        return sum(sum(other[i] > value for other in metrics.values()) for i, value in enumerate(metrics[code]))
-
-    return sorted(cards, key=lambda c: (rank_sum(c['code']), -c['volume_ratio'], c['code']))
+def card_priority(card: dict) -> tuple:
+    # 화면에 같은 배율로 보이는 종목은 합산 금액으로 순서를 정한다.
+    return -round(card['volume_ratio'], 2), -abs(card['foreign_eok'] + card['institution_eok']), card['code']
 
 
 def build_highlights(markets: dict, volumes: dict, articles: dict, end: date, days: dict, fetch_opinions) -> dict:
@@ -134,13 +128,13 @@ def build_highlights(markets: dict, volumes: dict, articles: dict, end: date, da
     get_opinions = guarded('투자의견', fetch_opinions)
     result = {}
     for market, groups in markets.items():
-        qualified, pools = [], {}
+        cards, pools = {}, {}
         for side, sign in (('buy', 1), ('sell', -1)):
             foreign = {r['code']: r for r in groups[f'foreign_net_{side}']}
             institution = {r['code']: r for r in groups[f'institution_net_{side}']}
             pool = [r for r in {**institution, **foreign}.values()
                     if sign * (r['foreign_eok'] or 0) > 0 and sign * (r['institution_eok'] or 0) > 0]
-            pools[side] = len(pool)
+            qualified = []
             for row in pool:
                 code = row['code']
                 volume = volumes.get(code) or {}
@@ -165,16 +159,15 @@ def build_highlights(markets: dict, volumes: dict, articles: dict, end: date, da
                     'code': code, 'name': row['name'], 'side': side, 'signals': signals,
                     'foreign_eok': row['foreign_eok'], 'institution_eok': row['institution_eok'],
                     'flow_confirmed': row['flow_confirmed'],
+                    'joint_days': row.get('joint_days'), 'joint_days_capped': row.get('joint_days_capped'),
                     'volume_ratio': ratio, 'volume_date': volume_date,
                     'change_pct': (summarize_day(days.get(code), volume_date) or {}).get('change_pct'),
                     'report': report, 'news': news,
                     'news_count': row.get('news_count'), 'news_capped': bool(row.get('news_capped')),
                 })
-        shown = sort_by_interest(qualified)[:MAX_CARDS]
+            cards[side], pools[side] = sorted(qualified, key=card_priority), len(pool)
         result[market] = {
-            'pool': pools['buy'], 'qualified': sum(c['side'] == 'buy' for c in qualified),
-            'cards': [c for c in shown if c['side'] == 'buy'],
-            'sell_pool': pools['sell'], 'sell_qualified': sum(c['side'] == 'sell' for c in qualified),
-            'sell_cards': [c for c in shown if c['side'] == 'sell'],
+            'pool': pools['buy'], 'qualified': len(cards['buy']), 'cards': cards['buy'][:MAX_CARDS],
+            'sell_pool': pools['sell'], 'sell_qualified': len(cards['sell']), 'sell_cards': cards['sell'][:MAX_CARDS],
         }
     return result
